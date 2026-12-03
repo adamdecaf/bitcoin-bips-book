@@ -4,7 +4,7 @@ An address is enough to send coins, but it is a blunt instrument. This chapter i
 
 BIP 70 through 75 are the old payment protocol — protobuf invoices, MIME types, URI extensions, and encrypted out-of-band exchange. They shipped, they are still in the archive, and most wallets have moved on. I kept them because they are complete specifications and because later payment designs are easier to understand as reactions to them.
 
-The newer documents are the ones wallets are implementing now. BIP 78 is payjoin. BIP 47 is reusable payment codes: one published code, many on-chain addresses. BIP 352 is silent payments, a later answer to the same problem. BIP 353 puts payment instructions in DNS. BIP 327 is MuSig2, which is how several signers produce one Schnorr signature. BIP 137 and BIP 322 are how you prove you hold a key without moving coins — the first for the legacy message format, the second for a generic signed message that works with modern scripts.
+The newer documents are the ones wallets are implementing now. BIP 78 is payjoin. BIP 47 is reusable payment codes: one published code, many on-chain addresses. BIP 352 is silent payments, a later answer to the same problem. BIP 353 puts payment instructions in DNS. BIP 327 is MuSig2, which is how several signers produce one Schnorr signature. BIP 461 does the opposite job for ECDSA: it pins down one deterministic signature per key and message, so you can check a hardware signer against a second implementation. BIP 137 and BIP 322 are how you prove you hold a key without moving coins — the first for the legacy message format, the second for a generic signed message that works with modern scripts.
 
 In this chapter:
 
@@ -18,5 +18,6 @@ In this chapter:
 - BIP 352 — Silent Payments
 - BIP 353 — DNS Payment Instructions
 - BIP 327 — MuSig2 for BIP340-compatible Multi-Signatures
+- BIP 461 — Deterministic ECDSA Signatures
 - BIP 137 — Signatures of Messages using Private Keys
 - BIP 322 — Generic Signed Message Format

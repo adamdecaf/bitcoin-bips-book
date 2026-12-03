@@ -71,7 +71,9 @@ inputs=(
     bips/bip-0384.md # combo() Output Script Descriptors
     bips/bip-0385.md # raw() and addr() Output Script Descriptors
     bips/bip-0386.md # tr() Output Script Descriptors
+    bips/bip-0394.md # rawtr() Output Script Descriptors
     bips/bip-0387.md # Tapscript Multisig Output Script Descriptors
+    bips/bip-0389.md # Multipath Descriptor Key Expressions
     bips/bip-0379.md # Miniscript
 
     include/07-psbt.md
@@ -115,6 +117,7 @@ inputs=(
     bips/bip-0352.md # Silent Payments
     bips/bip-0353.md # DNS Payment Instructions
     bips/bip-0327.md # MuSig2 for BIP340-compatible Multi-Signatures
+    bips/bip-0461.md # Deterministic ECDSA Signatures
     bips/bip-0137.md # Signatures of Messages using Private Keys
     bips/bip-0322.md # Generic Signed Message Format
 
@@ -123,6 +126,7 @@ inputs=(
     bips/bip-0067.md # Deterministic Pay-to-script-hash multi-signature addresses through public key sorting
     bips/bip-0069.md # Lexicographical Indexing of Transaction Inputs and Outputs
     bips/bip-0125.md # Opt-in Full Replace-by-Fee Signaling
+    bips/bip-0433.md # Pay to Anchor (P2A)
     bips/bip-0388.md # Wallet Policies for Descriptor Wallets
 
     include/conclusion.md

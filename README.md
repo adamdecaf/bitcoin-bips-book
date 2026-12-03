@@ -23,12 +23,12 @@ Chapters, not BIP numbers:
 3. Consensus changes that shipped — P2SH, CLTV, CSV, SegWit
 4. Schnorr, Taproot, Tapscript
 5. Keys, seeds, and derivation — BIP32, mnemonics, account paths, BSMS, MuSig2 derivation
-6. Output script descriptors and Miniscript
+6. Output script descriptors and Miniscript — rawtr(), multipath key expressions
 7. Partially signed transactions (PSBT)
 8. The peer-to-peer network
 9. Mining and block templates
-10. Paying people — payment protocol, payjoin, reusable payment codes, silent payments
-11. Scripts, policy, and RBF
+10. Paying people — payment protocol, payjoin, reusable payment codes, silent payments, deterministic ECDSA
+11. Scripts, policy, RBF, and Pay to Anchor
 
 ## Other books
 
