@@ -247,7 +247,7 @@
       of Segregated Witness which added new output types. Given just the
       private keys, it is not possible for restored wallets to know
       which kinds of output scripts and addresses to produce. This has
-      lead to incompatibilities between wallets when restoring a backup
+      led to incompatibilities between wallets when restoring a backup
       or exporting data for a watch only wallet.</p>
       <p>Further complicating matters are BIP 32 derivation paths.
       Although BIPs 44, 49, and 84 have specified standard BIP 32
@@ -342,9 +342,9 @@
       <p>If the <code>KEY</code> is a BIP 32 extended key, before output
       scripts can be created, child keys must be derived using the
       derivation information that follows the extended key. When the
-      final step is <code>/*</code> or <code>/*'</code>, an output
+      final step is <code>/*</code> or <code>/*h</code>, an output
       script will be produced for every child key index. The derived key
-      must be not be serialized as an uncompressed public key. Script
+      must not be serialized as an uncompressed public key. Script
       Expressions may have further requirements on how derived public
       keys are serialized for script creation.</p>
       <p>In the above specification, the hardened indicator
@@ -380,8 +380,9 @@ ijklmnopqrstuvwxyzABCDEFGH`#&quot;\&lt;space&gt;</code></pre>
       errors. The first group are the most common “unprotected”
       characters (i.e. things such as hex and keypaths that do not
       already have their own checksums). Case errors cause an offset
-      that is a multiple of 32 while as many alphabetic characters are
-      in the same group while following the previous restrictions.</p>
+      that is a multiple of 32, and as many alphabetic characters as
+      possible are in the same group while following the previous
+      restrictions.</p>
       <h4 data-number="9.1.4.4" id="bip-0380-checksum">Checksum</h4>
       <p>Following the top level script expression is a single
       octothorpe (<code>#</code>) followed by the 8 character checksum.
@@ -415,10 +416,10 @@ ijklmnopqrstuvwxyzABCDEFGH`#&quot;\&lt;space&gt;</code></pre>
       always detected.</li>
       <li>Any 5 symbol error in a descriptor of up to 77 characters is
       always detected.</li>
-      <li>Is optimized to minimize the chance of a 5 symbol error in a
-      descriptor up to 387 characters is undetected</li>
-      <li>Random errors have a chance of 1 in
-      2&lt;super&gt;40&lt;/super&gt; of being undetected.</li>
+      <li>Is optimized to minimize the chance that a 5 symbol error in a
+      descriptor up to 387 characters is undetected.</li>
+      <li>Random errors have a chance of 1 in 2<sup>40</sup> of being
+      undetected.</li>
       </ul>
       <p>The checksum itself uses the same character set as bech32:
       <code>qpzry9x8gf2tvdw0s3jn54khce6mua7l</code></p>
@@ -478,7 +479,7 @@ def descsum_check(s):
       <p>To construct a valid checksum given a script expression, the
       code below can be used:</p>
       <pre><code>def descsum_create(s):
-    &quot;&quot;&quot;Add a checksum to a descriptor without&quot;&quot;&quot;
+    &quot;&quot;&quot;Add a checksum to a descriptor without one&quot;&quot;&quot;
     symbols = descsum_expand(s) + [0, 0, 0, 0, 0, 0, 0, 0]
     checksum = descsum_polymod(symbols) ^ 1
     return s + &#39;#&#39; + &#39;&#39;.join(CHECKSUM_CHARSET[(checksum &gt;&gt; (5 * (7 - i))) &amp; 31] for i in range(8))</code></pre>
@@ -634,7 +635,7 @@ def descsum_check(s):
       <tr>
       <td>Annotation</td>
       <td><code>ANNOT</code></td>
-      <td><a href="bip-descriptorannotations.mediawiki" class="wikilink" title="?">?</a></td>
+      <td><a href="bip-0393.mediawiki" class="wikilink" title="393">393</a></td>
       </tr>
       </tbody>
       </table>
@@ -699,6 +700,14 @@ def descsum_check(s):
       <tr>
       <td><code>tr(KEY)</code>, <code>tr(KEY, TREE)</code></td>
       <td><a href="bip-0386.mediawiki" class="wikilink" title="386">386</a></td>
+      </tr>
+      <tr>
+      <td><code>multi_a(NUM, KEY, ..., KEY)</code></td>
+      <td><a href="bip-0387.mediawiki" class="wikilink" title="387">387</a></td>
+      </tr>
+      <tr>
+      <td><code>sortedmulti_a(NUM, KEY, ..., KEY)</code></td>
+      <td><a href="bip-0387.mediawiki" class="wikilink" title="387">387</a></td>
       </tr>
       <tr>
       <td><code>musig(KEY, KEY, ..., KEY)</code></td>
