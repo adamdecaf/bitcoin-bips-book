@@ -152,7 +152,9 @@
       <li><a href="bip-0384.html#bip-0384" id="toc-bip-0384">BIP 384</a></li>
       <li><a href="bip-0385.html#bip-0385" id="toc-bip-0385">BIP 385</a></li>
       <li><a href="bip-0386.html#bip-0386" id="toc-bip-0386">BIP 386</a></li>
+      <li><a href="bip-0394.html#bip-0394" id="toc-bip-0394">BIP 394</a></li>
       <li><a href="bip-0387.html#bip-0387" id="toc-bip-0387">BIP 387</a></li>
+      <li><a href="bip-0389.html#bip-0389" id="toc-bip-0389">BIP 389</a></li>
       <li><a href="bip-0379.html#bip-0379" id="toc-bip-0379">BIP 379</a></li>
       </ul></li>
       <li><a
@@ -205,6 +207,7 @@
       <li><a href="bip-0352.html#bip-0352" id="toc-bip-0352">BIP 352</a></li>
       <li><a href="bip-0353.html#bip-0353" id="toc-bip-0353">BIP 353</a></li>
       <li><a href="bip-0327.html#bip-0327" id="toc-bip-0327">BIP 327</a></li>
+      <li><a href="bip-0461.html#bip-0461" id="toc-bip-0461">BIP 461</a></li>
       <li><a href="bip-0137.html#bip-0137" id="toc-bip-0137">BIP 137</a></li>
       <li><a href="bip-0322.html#bip-0322" id="toc-bip-0322">BIP 322</a></li>
       </ul></li>
@@ -217,6 +220,7 @@
       <li><a href="bip-0067.html#bip-0067" id="toc-bip-0067">BIP 67</a></li>
       <li><a href="bip-0069.html#bip-0069" id="toc-bip-0069">BIP 69</a></li>
       <li><a href="bip-0125.html#bip-0125" id="toc-bip-0125">BIP 125</a></li>
+      <li><a href="bip-0433.html#bip-0433" id="toc-bip-0433">BIP 433</a></li>
       <li><a href="bip-0388.html#bip-0388" id="toc-bip-0388">BIP 388</a></li>
       </ul></li>
       <li><a href="conclusion.html#conclusion"
@@ -233,14 +237,18 @@
       <p>The last chapter is the practical layer on top of script: how
       wallets build standard multisig, how they sort keys and inputs so
       two implementations produce the same transaction, how a sender
-      asks for replace-by-fee, and how a descriptor wallet describes a
-      whole policy instead of a single script.</p>
+      asks for replace-by-fee, how a presigned transaction leaves a hook
+      for fee bumping, and how a descriptor wallet describes a whole
+      policy instead of a single script.</p>
       <p>BIP 11 is M-of-N standard transactions, the original multisig
       that P2SH later made usable. BIP 67 sorts the public keys so two
       wallets independently derive the same P2SH address. BIP 69 sorts
       inputs and outputs lexicographically so a transaction has a
       canonical order. BIP 125 is opt-in full replace-by-fee — the
-      signal that a transaction may be replaced with a higher fee.</p>
+      signal that a transaction may be replaced with a higher fee. BIP
+      433 is Pay to Anchor, the keyless output that lets anyone bump a
+      presigned transaction with CPFP — the other half of fee bumping,
+      and the pattern Lightning and other layer 2 systems lean on.</p>
       <p>BIP 388 sits at the end. Wallet policies are how a descriptor
       wallet talks about accounts, change, and multisig templates as one
       object. Descriptors themselves live in the earlier chapter; I did
@@ -257,6 +265,7 @@
       <li>BIP 69 — Lexicographical Indexing of Transaction Inputs and
       Outputs</li>
       <li>BIP 125 — Opt-in Full Replace-by-Fee Signaling</li>
+      <li>BIP 433 — Pay to Anchor (P2A)</li>
       <li>BIP 388 — Wallet Policies for Descriptor Wallets</li>
       </ul>
       <pre><code>  BIP: 11

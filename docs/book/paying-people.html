@@ -152,7 +152,9 @@
       <li><a href="bip-0384.html#bip-0384" id="toc-bip-0384">BIP 384</a></li>
       <li><a href="bip-0385.html#bip-0385" id="toc-bip-0385">BIP 385</a></li>
       <li><a href="bip-0386.html#bip-0386" id="toc-bip-0386">BIP 386</a></li>
+      <li><a href="bip-0394.html#bip-0394" id="toc-bip-0394">BIP 394</a></li>
       <li><a href="bip-0387.html#bip-0387" id="toc-bip-0387">BIP 387</a></li>
+      <li><a href="bip-0389.html#bip-0389" id="toc-bip-0389">BIP 389</a></li>
       <li><a href="bip-0379.html#bip-0379" id="toc-bip-0379">BIP 379</a></li>
       </ul></li>
       <li><a
@@ -205,6 +207,7 @@
       <li><a href="bip-0352.html#bip-0352" id="toc-bip-0352">BIP 352</a></li>
       <li><a href="bip-0353.html#bip-0353" id="toc-bip-0353">BIP 353</a></li>
       <li><a href="bip-0327.html#bip-0327" id="toc-bip-0327">BIP 327</a></li>
+      <li><a href="bip-0461.html#bip-0461" id="toc-bip-0461">BIP 461</a></li>
       <li><a href="bip-0137.html#bip-0137" id="toc-bip-0137">BIP 137</a></li>
       <li><a href="bip-0322.html#bip-0322" id="toc-bip-0322">BIP 322</a></li>
       </ul></li>
@@ -217,6 +220,7 @@
       <li><a href="bip-0067.html#bip-0067" id="toc-bip-0067">BIP 67</a></li>
       <li><a href="bip-0069.html#bip-0069" id="toc-bip-0069">BIP 69</a></li>
       <li><a href="bip-0125.html#bip-0125" id="toc-bip-0125">BIP 125</a></li>
+      <li><a href="bip-0433.html#bip-0433" id="toc-bip-0433">BIP 433</a></li>
       <li><a href="bip-0388.html#bip-0388" id="toc-bip-0388">BIP 388</a></li>
       </ul></li>
       <li><a href="conclusion.html#conclusion"
@@ -246,10 +250,12 @@
       code, many on-chain addresses. BIP 352 is silent payments, a later
       answer to the same problem. BIP 353 puts payment instructions in
       DNS. BIP 327 is MuSig2, which is how several signers produce one
-      Schnorr signature. BIP 137 and BIP 322 are how you prove you hold
-      a key without moving coins — the first for the legacy message
-      format, the second for a generic signed message that works with
-      modern scripts.</p>
+      Schnorr signature. BIP 461 does the opposite job for ECDSA: it
+      pins down one deterministic signature per key and message, so you
+      can check a hardware signer against a second implementation. BIP
+      137 and BIP 322 are how you prove you hold a key without moving
+      coins — the first for the legacy message format, the second for a
+      generic signed message that works with modern scripts.</p>
       <p>In this chapter:</p>
       <ul>
       <li>BIP 70 — Payment Protocol</li>
@@ -263,6 +269,7 @@
       <li>BIP 352 — Silent Payments</li>
       <li>BIP 353 — DNS Payment Instructions</li>
       <li>BIP 327 — MuSig2 for BIP340-compatible Multi-Signatures</li>
+      <li>BIP 461 — Deterministic ECDSA Signatures</li>
       <li>BIP 137 — Signatures of Messages using Private Keys</li>
       <li>BIP 322 — Generic Signed Message Format</li>
       </ul>

@@ -152,7 +152,9 @@
       <li><a href="bip-0384.html#bip-0384" id="toc-bip-0384">BIP 384</a></li>
       <li><a href="bip-0385.html#bip-0385" id="toc-bip-0385">BIP 385</a></li>
       <li><a href="bip-0386.html#bip-0386" id="toc-bip-0386">BIP 386</a></li>
+      <li><a href="bip-0394.html#bip-0394" id="toc-bip-0394">BIP 394</a></li>
       <li><a href="bip-0387.html#bip-0387" id="toc-bip-0387">BIP 387</a></li>
+      <li><a href="bip-0389.html#bip-0389" id="toc-bip-0389">BIP 389</a></li>
       <li><a href="bip-0379.html#bip-0379" id="toc-bip-0379">BIP 379</a></li>
       </ul></li>
       <li><a
@@ -205,6 +207,7 @@
       <li><a href="bip-0352.html#bip-0352" id="toc-bip-0352">BIP 352</a></li>
       <li><a href="bip-0353.html#bip-0353" id="toc-bip-0353">BIP 353</a></li>
       <li><a href="bip-0327.html#bip-0327" id="toc-bip-0327">BIP 327</a></li>
+      <li><a href="bip-0461.html#bip-0461" id="toc-bip-0461">BIP 461</a></li>
       <li><a href="bip-0137.html#bip-0137" id="toc-bip-0137">BIP 137</a></li>
       <li><a href="bip-0322.html#bip-0322" id="toc-bip-0322">BIP 322</a></li>
       </ul></li>
@@ -217,6 +220,7 @@
       <li><a href="bip-0067.html#bip-0067" id="toc-bip-0067">BIP 67</a></li>
       <li><a href="bip-0069.html#bip-0069" id="toc-bip-0069">BIP 69</a></li>
       <li><a href="bip-0125.html#bip-0125" id="toc-bip-0125">BIP 125</a></li>
+      <li><a href="bip-0433.html#bip-0433" id="toc-bip-0433">BIP 433</a></li>
       <li><a href="bip-0388.html#bip-0388" id="toc-bip-0388">BIP 388</a></li>
       </ul></li>
       <li><a href="conclusion.html#conclusion"
@@ -226,7 +230,7 @@
     <div class="main">
       <nav class="pager" aria-label="Nearby sections">
         <a class="pager-prev" href="bip-0385.html" accesskey="p" rel="prev">BIP 385</a>
-        <a class="pager-next" href="bip-0387.html" accesskey="n" rel="next">BIP 387</a>
+        <a class="pager-next" href="bip-0394.html" accesskey="n" rel="next">BIP 394</a>
       </nav>
       <h2 data-number="9.7" id="bip-0386">BIP 386</h2>
       <h3 data-number="9.7.1" id="bip-0386-abstract">Abstract</h3>
@@ -373,19 +377,20 @@ scriptPubKey:       OP_1 &lt;32_byte_output_key&gt;</code></pre>
       Implementation</h3>
       <p><code>tr()</code> descriptors have been implemented in Bitcoin
       Core since version 22.0.</p>
-      <pre><code>  BIP: 387
+      <pre><code>  BIP: 394
   Layer: Applications
-  Title: Tapscript Multisig Output Script Descriptors
-  Authors: Pieter Wuille &lt;pieter@wuille.net&gt;
-           Ava Chow &lt;me@achow101.com&gt;
+  Title: rawtr() Output Script Descriptors
+  Authors: jeanpablojp &lt;me@jeanpablo.jp&gt;
   Status: Deployed
   Type: Specification
-  Assigned: 2024-04-17
+  Assigned: 2026-09-09
   License: BSD-2-Clause
-  Requires: 380</code></pre>
+  Discussion: 2026-03-02: https://github.com/bitcoin/bips/pull/2050#issuecomment-3986205616
+              2026-08-06: https://groups.google.com/g/bitcoindev/c/CCZN_qQ5C1s
+  Requires: 341, 380</code></pre>
       <nav class="pager pager-bottom" aria-label="Nearby sections">
         <a class="pager-prev" href="bip-0385.html" rel="prev">BIP 385</a>
-        <a class="pager-next" href="bip-0387.html" rel="next">BIP 387</a>
+        <a class="pager-next" href="bip-0394.html" rel="next">BIP 394</a>
       </nav>
     </div>
   </div>

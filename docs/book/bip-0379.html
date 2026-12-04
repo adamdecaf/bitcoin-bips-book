@@ -152,7 +152,9 @@
       <li><a href="bip-0384.html#bip-0384" id="toc-bip-0384">BIP 384</a></li>
       <li><a href="bip-0385.html#bip-0385" id="toc-bip-0385">BIP 385</a></li>
       <li><a href="bip-0386.html#bip-0386" id="toc-bip-0386">BIP 386</a></li>
+      <li><a href="bip-0394.html#bip-0394" id="toc-bip-0394">BIP 394</a></li>
       <li><a href="bip-0387.html#bip-0387" id="toc-bip-0387">BIP 387</a></li>
+      <li><a href="bip-0389.html#bip-0389" id="toc-bip-0389">BIP 389</a></li>
       <li><a href="bip-0379.html#bip-0379" id="toc-bip-0379">BIP 379</a></li>
       </ul></li>
       <li><a
@@ -205,6 +207,7 @@
       <li><a href="bip-0352.html#bip-0352" id="toc-bip-0352">BIP 352</a></li>
       <li><a href="bip-0353.html#bip-0353" id="toc-bip-0353">BIP 353</a></li>
       <li><a href="bip-0327.html#bip-0327" id="toc-bip-0327">BIP 327</a></li>
+      <li><a href="bip-0461.html#bip-0461" id="toc-bip-0461">BIP 461</a></li>
       <li><a href="bip-0137.html#bip-0137" id="toc-bip-0137">BIP 137</a></li>
       <li><a href="bip-0322.html#bip-0322" id="toc-bip-0322">BIP 322</a></li>
       </ul></li>
@@ -217,6 +220,7 @@
       <li><a href="bip-0067.html#bip-0067" id="toc-bip-0067">BIP 67</a></li>
       <li><a href="bip-0069.html#bip-0069" id="toc-bip-0069">BIP 69</a></li>
       <li><a href="bip-0125.html#bip-0125" id="toc-bip-0125">BIP 125</a></li>
+      <li><a href="bip-0433.html#bip-0433" id="toc-bip-0433">BIP 433</a></li>
       <li><a href="bip-0388.html#bip-0388" id="toc-bip-0388">BIP 388</a></li>
       </ul></li>
       <li><a href="conclusion.html#conclusion"
@@ -225,18 +229,18 @@
     </nav>
     <div class="main">
       <nav class="pager" aria-label="Nearby sections">
-        <a class="pager-prev" href="bip-0387.html" accesskey="p" rel="prev">BIP 387</a>
+        <a class="pager-prev" href="bip-0389.html" accesskey="p" rel="prev">BIP 389</a>
         <a class="pager-next" href="partially-signed-transactions.html" accesskey="n" rel="next">Partially Signed Transactions</a>
       </nav>
-      <h2 data-number="9.9" id="bip-0379">BIP 379</h2>
-      <h3 data-number="9.9.1" id="bip-0379-abstract">Abstract</h3>
+      <h2 data-number="9.11" id="bip-0379">BIP 379</h2>
+      <h3 data-number="9.11.1" id="bip-0379-abstract">Abstract</h3>
       <p>This document specifies Miniscript, a language for writing (a
       subset of) Bitcoin Scripts in a structured way, enabling analysis,
       composition, generic signing and more.</p>
-      <h3 data-number="9.9.2" id="bip-0379-copyright">Copyright</h3>
+      <h3 data-number="9.11.2" id="bip-0379-copyright">Copyright</h3>
       <p>This document is licensed under the Creative Commons CC0 1.0
       Universal license.</p>
-      <h3 data-number="9.9.3" id="bip-0379-motivation">Motivation</h3>
+      <h3 data-number="9.11.3" id="bip-0379-motivation">Motivation</h3>
       <p>Bitcoin Script is an unusual stack-based language with many
       edge cases, designed for implementing spending conditions
       consisting of various combinations of signatures, hash locks, and
@@ -265,7 +269,7 @@
       Finally, compatible scripts can easily be converted to Miniscript
       form - avoiding the need for additional metadata for e.g. signing
       devices that support it.</p>
-      <h3 data-number="9.9.4"
+      <h3 data-number="9.11.4"
       id="bip-0379-specification">Specification</h3>
       <p>These specifications apply to P2WSH (<a
       href="bip-0141.html">BIP 141</a>) and Tapscript (<a
@@ -273,7 +277,7 @@
       variations between the two. Differences are noted inline. Unless
       explicitly stated otherwise, specifications apply to both. P2SH
       and bare scripts are excluded from this specification.</p>
-      <h4 data-number="9.9.4.1"
+      <h4 data-number="9.11.4.1"
       id="bip-0379-translation-table">Translation Table</h4>
       <p>Miniscript consists of a set of script <em>fragments</em> which
       are designed to be safely and correctly composable.</p>
@@ -487,7 +491,7 @@
       </tr>
       </tbody>
       </table>
-      <h4 data-number="9.9.4.2" id="bip-0379-type-system">Type
+      <h4 data-number="9.11.4.2" id="bip-0379-type-system">Type
       System</h4>
       <p>Not every Miniscript expression can be composed with every
       other. Some return their result by putting true or false on the
@@ -496,7 +500,7 @@
       while others need a subexpression that has a nonzero top stack
       element to satisfy. To model all these properties, we define a
       correctness type system for Miniscript.</p>
-      <h5 data-number="9.9.4.2.1"
+      <h5 data-number="9.11.4.2.1"
       id="bip-0379-correctness">Correctness</h5>
       <p>Every miniscript expression has one of four basic types:
       “<strong>B</strong>” (base), “<strong>V</strong>” (verify),
@@ -698,7 +702,7 @@
       “Requires” column are met. They exist only to reason about
       correctness, so they say nothing about an expression that does not
       meet them: such an expression is not valid Miniscript.</p>
-      <h5 data-number="9.9.4.2.2"
+      <h5 data-number="9.11.4.2.2"
       id="bip-0379-timelock-type-mixing">Timelock Type Mixing</h5>
       <p>There is one additional correctness property that Miniscript
       expressions must satisfy: the four timelock types (absolute time
@@ -711,7 +715,7 @@
       <p>For all other combinators, it is legal to mix timelock types.
       It is also always legal to mix absolute and relative timelocks
       (even if one is height based and the other is time based).</p>
-      <h5 data-number="9.9.4.2.3"
+      <h5 data-number="9.11.4.2.3"
       id="bip-0379-malleability">Malleability</h5>
       <p>Malleability is the ability for a third party (someone who does
       <em>not</em> hold a participating private key) to modify an
@@ -890,7 +894,7 @@
       <p>Implementors of APIs which unconditionally return values for
       these properties should always return false for malleable
       expressions.</p>
-      <h4 data-number="9.9.4.3"
+      <h4 data-number="9.11.4.3"
       id="bip-0379-satisfaction">Satisfaction</h4>
       <p>The following table shows all valid satisfactions and
       dissatisfactions for every Miniscript, using satisfactions and
@@ -1057,7 +1061,7 @@
       </tr>
       </tbody>
       </table>
-      <h5 data-number="9.9.4.3.1"
+      <h5 data-number="9.11.4.3.1"
       id="bip-0379-non-malleable-satisfaction-algorithm">Non-malleable
       Satisfaction Algorithm</h5>
       <p>In order to produce non-malleable satisfactions we make use of
@@ -1097,8 +1101,8 @@
       is DONTUSE, fail. Otherwise, if any timelocking is used in the
       script but the result does not have the HASSIG flag, also fail. If
       the satisfaction is both not DONTUSE and HASSIG, return it.</p>
-      <h3 data-number="9.9.5" id="bip-0379-discussion">Discussion</h3>
-      <h3 data-number="9.9.6" id="bip-0379-security">Security</h3>
+      <h3 data-number="9.11.5" id="bip-0379-discussion">Discussion</h3>
+      <h3 data-number="9.11.6" id="bip-0379-security">Security</h3>
       <p>Miniscript primarily aims to provide guarantees on the
       correctness of a Bitcoin Script. That is, to guarantee
       <strong>consensus soundness</strong> and <strong>standardness
@@ -1124,7 +1128,7 @@
       transaction lacking a signature check allows an attacker to change
       its nLockTime and nSequence fields to meet additional timelock
       conditions.</p>
-      <h4 data-number="9.9.6.1" id="bip-0379-type-system-1">Type
+      <h4 data-number="9.11.6.1" id="bip-0379-type-system-1">Type
       System</h4>
       <p>To statically verify the correctness and malleability
       guarantees discussed in the previous section, we define a type
@@ -1191,7 +1195,7 @@
       “<strong>e</strong>” Expressive: this requires a unique
       unconditional dissatisfaction to exist, and forces all conditional
       dissatisfactions (if any) to require a signature.</p>
-      <h4 data-number="9.9.6.2"
+      <h4 data-number="9.11.6.2"
       id="bip-0379-malleability-1">Malleability</h4>
       <p>Since Segwit, malleating a transaction no longer breaks the
       validity of unconfirmed descendant transactions. However,
@@ -1245,7 +1249,7 @@
       using separate keys. * The attacker is constrained by common
       standardness rules. A miner may be able to malleate a witness
       considered non-malleable by Miniscript.</p>
-      <h5 data-number="9.9.6.2.1"
+      <h5 data-number="9.11.6.2.1"
       id="bip-0379-non-malleable-satisfaction">Non-Malleable
       Satisfaction</h5>
       <p>Malleable satisfactions or dissatisfactions appear whenever
@@ -1298,7 +1302,7 @@
       non-HASSIG dissatisfaction with just dissatisfactions must exist
       due to typing rules, and thus rules out usage of the other
       dissatisfactions. They are also overcomplete.</p>
-      <h4 data-number="9.9.6.3" id="bip-0379-resource-limits">Resource
+      <h4 data-number="9.11.6.3" id="bip-0379-resource-limits">Resource
       Limits</h4>
       <p>Various types of Bitcoin Scripts have different resource
       limitations, either through consensus or standardness. Some of
@@ -1315,9 +1319,9 @@
       the script itself) are invalid by standardness.</p>
       <p>A static analysis can be performed on a Miniscript to verify if
       none, all or any of the spending paths hit any of the limits.</p>
-      <h3 data-number="9.9.7" id="bip-0379-test-vectors">Test
+      <h3 data-number="9.11.7" id="bip-0379-test-vectors">Test
       Vectors</h3>
-      <h4 data-number="9.9.7.1"
+      <h4 data-number="9.11.7.1"
       id="bip-0379-conventions">Conventions</h4>
       <p>Text files have one vector per line, no comments.
       <code>*.txt</code> is space separated, <code>*.tsv</code> tab
@@ -1334,7 +1338,7 @@
       compare sorted. Files with a <code>_tap</code> suffix are
       Tapscript (<code>multi_a</code>, x-only, Schnorr), the others
       P2WSH.</p>
-      <h4 data-number="9.9.7.2" id="bip-0379-files">Files</h4>
+      <h4 data-number="9.11.7.2" id="bip-0379-files">Files</h4>
       <table>
       <colgroup>
       <col style="width: 17%" />
@@ -1441,7 +1445,7 @@
       </tr>
       </tbody>
       </table>
-      <h4 data-number="9.9.7.3" id="bip-0379-resource-columns">Resource
+      <h4 data-number="9.11.7.3" id="bip-0379-resource-columns">Resource
       Columns</h4>
       <p>This document specifies the resource limits, but not how to
       count the quantities they bound, and implementations count them
@@ -1486,7 +1490,7 @@
       counted, as this document says what each of them includes:
       <code>limits[_tap].txt</code> puts each limit at its boundary,
       with expressions that contain no hash fragment.</p>
-      <h4 data-number="9.9.7.4" id="bip-0379-execution">Execution</h4>
+      <h4 data-number="9.11.7.4" id="bip-0379-execution">Execution</h4>
       <p>There is a Golang based minimal harness available that executes
       all test vectors against the <a
       href="https://github.com/btcsuite/btcd/pull/2568">Go
@@ -1501,7 +1505,8 @@
       with:</p>
       <pre class="shell"><code>$ cd bip-0379
 $ go run main.go</code></pre>
-      <h4 data-number="9.9.7.5" id="bip-0379-provenance">Provenance</h4>
+      <h4 data-number="9.11.7.5"
+      id="bip-0379-provenance">Provenance</h4>
       <p>The <code>*.txt</code> corpora, except the limit vectors, come
       from rust-miniscript’s <code>src/miniscript/ms_tests.rs</code> at
       <code>698b97f</code>. The <code>*.tsv</code> tables were extracted
@@ -1516,7 +1521,7 @@ $ go run main.go</code></pre>
       and the Go implementation. rust-miniscript counts the witness
       script towards the 100-element limit, so it rejects the
       <code>within</code> vector of that limit.</p>
-      <h3 data-number="9.9.8" id="bip-0379-gaps">Gaps</h3>
+      <h3 data-number="9.11.8" id="bip-0379-gaps">Gaps</h3>
       <p>The generated static-analysis corpora are dominated by
       <code>multi</code>, <code>sha256</code>, <code>after</code>,
       <code>andor</code> and <code>or_d</code>; <code>older()</code>,
@@ -1539,7 +1544,7 @@ $ go run main.go</code></pre>
       <code>conflict_from_alloy.txt</code> covers only for
       <code>after()</code>.</li>
       </ol>
-      <h3 data-number="9.9.9"
+      <h3 data-number="9.11.9"
       id="bip-0379-backwards-compatibility">Backwards Compatibility</h3>
       <p>Miniscript’s syntax is compatible with BIP 380 Output Script
       Descriptors, and should be considered an extension to it that
@@ -1552,7 +1557,7 @@ $ go run main.go</code></pre>
       <code>multi()</code>, and <code>multi_a()</code> fragments overlap
       with existing descriptors. These parse to the same semantic
       meanings as those descriptors and produce the same scripts.</p>
-      <h3 data-number="9.9.10"
+      <h3 data-number="9.11.10"
       id="bip-0379-reference-implementation">Reference
       Implementation</h3>
       <p>A first reference implementation and documentation for
@@ -1571,7 +1576,7 @@ $ go run main.go</code></pre>
       href="https://github.com/bitcoin/bitcoin/pull/27255">27255</a>.
       This PR was merged and released in Bitcoin Core version 26.0.</p>
       <nav class="pager pager-bottom" aria-label="Nearby sections">
-        <a class="pager-prev" href="bip-0387.html" rel="prev">BIP 387</a>
+        <a class="pager-prev" href="bip-0389.html" rel="prev">BIP 389</a>
         <a class="pager-next" href="partially-signed-transactions.html" rel="next">Partially Signed Transactions</a>
       </nav>
     </div>

@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="compiled by Adam Shannon" />
+  <meta name="keywords" content="bitcoin, bips, wallets, taproot, p2p" />
+  <title>BIP 461 · Bitcoin Book of BIPs</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="../web.css" />
+</head>
+<body class="book">
+  <header class="site">
+    <a class="brand" href="../">Bitcoin Book of BIPs</a>
+    <button type="button" id="toc-toggle" aria-controls="TOC" aria-expanded="false">Contents</button>
+    <nav class="site-links">
+      <a href="index.html">Contents</a>
+      <a href="https://github.com/adamdecaf/bitcoin-bips-book/raw/master/bitcoin-bips-book.epub">ePUB</a>
+      <a href="https://github.com/adamdecaf/bitcoin-bips-book/raw/master/bitcoin-bips-book.pdf">PDF</a>
+    </nav>
+  </header>
+  <div class="layout">
+    <nav id="TOC" role="doc-toc">
+      <h2 id="toc-title">Contents</h2>
+      <ul>
+      <li><a href="introduction.html#introduction"
+      id="toc-introduction">Introduction</a></li>
+      <li><a href="how-to-read-this-book.html#how-to-read-this-book"
+      id="toc-how-to-read-this-book">How to Read This Book</a></li>
+      <li><a href="source-snapshot.html#source-snapshot"
+      id="toc-source-snapshot">Source snapshot</a></li>
+      <li><a href="process-history.html#process-history"
+      id="toc-process-history">Process &amp; History</a>
+      <ul>
+      <li><a href="bip-0003.html#bip-0003" id="toc-bip-0003">BIP 3</a></li>
+      <li><a href="bip-0123.html#bip-0123" id="toc-bip-0123">BIP 123</a></li>
+      <li><a href="bip-0009.html#bip-0009" id="toc-bip-0009">BIP 9</a></li>
+      <li><a href="bip-0008.html#bip-0008" id="toc-bip-0008">BIP 8</a></li>
+      <li><a href="bip-0090.html#bip-0090" id="toc-bip-0090">BIP 90</a></li>
+      <li><a href="bip-0050.html#bip-0050" id="toc-bip-0050">BIP 50</a></li>
+      <li><a href="bip-0325.html#bip-0325" id="toc-bip-0325">BIP 325</a></li>
+      <li><a href="bip-0094.html#bip-0094" id="toc-bip-0094">BIP 94</a></li>
+      <li><a href="bip-0095.html#bip-0095" id="toc-bip-0095">BIP 95</a></li>
+      </ul></li>
+      <li><a href="addresses-and-encodings.html#addresses-and-encodings"
+      id="toc-addresses-and-encodings">Addresses and Encodings</a>
+      <ul>
+      <li><a href="bip-0013.html#bip-0013" id="toc-bip-0013">BIP 13</a></li>
+      <li><a href="bip-0173.html#bip-0173" id="toc-bip-0173">BIP 173</a></li>
+      <li><a href="bip-0350.html#bip-0350" id="toc-bip-0350">BIP 350</a></li>
+      <li><a href="bip-0321.html#bip-0321" id="toc-bip-0321">BIP 321</a></li>
+      <li><a href="bip-0179.html#bip-0179" id="toc-bip-0179">BIP 179</a></li>
+      </ul></li>
+      <li><a
+      href="consensus-changes-that-shipped.html#consensus-changes-that-shipped"
+      id="toc-consensus-changes-that-shipped">Consensus Changes That
+      Shipped</a>
+      <ul>
+      <li><a href="bip-0016.html#bip-0016" id="toc-bip-0016">BIP 16</a></li>
+      <li><a href="bip-0030.html#bip-0030" id="toc-bip-0030">BIP 30</a></li>
+      <li><a href="bip-0034.html#bip-0034" id="toc-bip-0034">BIP 34</a></li>
+      <li><a href="bip-0042.html#bip-0042" id="toc-bip-0042">BIP 42</a></li>
+      <li><a href="bip-0065.html#bip-0065" id="toc-bip-0065">BIP 65</a></li>
+      <li><a href="bip-0066.html#bip-0066" id="toc-bip-0066">BIP 66</a></li>
+      <li><a href="bip-0068.html#bip-0068" id="toc-bip-0068">BIP 68</a></li>
+      <li><a href="bip-0112.html#bip-0112" id="toc-bip-0112">BIP 112</a></li>
+      <li><a href="bip-0113.html#bip-0113" id="toc-bip-0113">BIP 113</a></li>
+      <li><a href="bip-0141.html#bip-0141" id="toc-bip-0141">BIP 141</a></li>
+      <li><a href="bip-0143.html#bip-0143" id="toc-bip-0143">BIP 143</a></li>
+      <li><a href="bip-0147.html#bip-0147" id="toc-bip-0147">BIP 147</a></li>
+      <li><a href="bip-0148.html#bip-0148" id="toc-bip-0148">BIP 148</a></li>
+      <li><a href="bip-0091.html#bip-0091" id="toc-bip-0091">BIP 91</a></li>
+      </ul></li>
+      <li><a href="schnorr-taproot-tapscript.html#schnorr-taproot-tapscript"
+      id="toc-schnorr-taproot-tapscript">Schnorr, Taproot, Tapscript</a>
+      <ul>
+      <li><a href="bip-0340.html#bip-0340" id="toc-bip-0340">BIP 340</a></li>
+      <li><a href="bip-0341.html#bip-0341" id="toc-bip-0341">BIP 341</a></li>
+      <li><a href="bip-0342.html#bip-0342" id="toc-bip-0342">BIP 342</a></li>
+      </ul></li>
+      <li><a href="keys-seeds-and-derivation.html#keys-seeds-and-derivation"
+      id="toc-keys-seeds-and-derivation">Keys, Seeds, and Derivation</a>
+      <ul>
+      <li><a href="bip-0032.html#bip-0032" id="toc-bip-0032">BIP 32</a></li>
+      <li><a href="bip-0038.html#bip-0038" id="toc-bip-0038">BIP 38</a></li>
+      <li><a href="bip-0039.html#bip-0039" id="toc-bip-0039">BIP 39</a></li>
+      <li><a href="bip-0043.html#bip-0043" id="toc-bip-0043">BIP 43</a></li>
+      <li><a href="bip-0044.html#bip-0044" id="toc-bip-0044">BIP 44</a></li>
+      <li><a href="bip-0049.html#bip-0049" id="toc-bip-0049">BIP 49</a></li>
+      <li><a href="bip-0084.html#bip-0084" id="toc-bip-0084">BIP 84</a></li>
+      <li><a href="bip-0085.html#bip-0085" id="toc-bip-0085">BIP 85</a></li>
+      <li><a href="bip-0086.html#bip-0086" id="toc-bip-0086">BIP 86</a></li>
+      <li><a href="bip-0087.html#bip-0087" id="toc-bip-0087">BIP 87</a></li>
+      <li><a href="bip-0048.html#bip-0048" id="toc-bip-0048">BIP 48</a></li>
+      <li><a href="bip-0129.html#bip-0129" id="toc-bip-0129">BIP 129</a></li>
+      <li><a href="bip-0328.html#bip-0328" id="toc-bip-0328">BIP 328</a></li>
+      </ul></li>
+      <li><a href="output-script-descriptors.html#output-script-descriptors"
+      id="toc-output-script-descriptors">Output Script Descriptors</a>
+      <ul>
+      <li><a href="bip-0380.html#bip-0380" id="toc-bip-0380">BIP 380</a></li>
+      <li><a href="bip-0381.html#bip-0381" id="toc-bip-0381">BIP 381</a></li>
+      <li><a href="bip-0382.html#bip-0382" id="toc-bip-0382">BIP 382</a></li>
+      <li><a href="bip-0383.html#bip-0383" id="toc-bip-0383">BIP 383</a></li>
+      <li><a href="bip-0384.html#bip-0384" id="toc-bip-0384">BIP 384</a></li>
+      <li><a href="bip-0385.html#bip-0385" id="toc-bip-0385">BIP 385</a></li>
+      <li><a href="bip-0386.html#bip-0386" id="toc-bip-0386">BIP 386</a></li>
+      <li><a href="bip-0394.html#bip-0394" id="toc-bip-0394">BIP 394</a></li>
+      <li><a href="bip-0387.html#bip-0387" id="toc-bip-0387">BIP 387</a></li>
+      <li><a href="bip-0389.html#bip-0389" id="toc-bip-0389">BIP 389</a></li>
+      <li><a href="bip-0379.html#bip-0379" id="toc-bip-0379">BIP 379</a></li>
+      </ul></li>
+      <li><a
+      href="partially-signed-transactions.html#partially-signed-transactions"
+      id="toc-partially-signed-transactions">Partially Signed Transactions</a>
+      <ul>
+      <li><a href="bip-0174.html#bip-0174" id="toc-bip-0174">BIP 174</a></li>
+      <li><a href="bip-0370.html#bip-0370" id="toc-bip-0370">BIP 370</a></li>
+      <li><a href="bip-0371.html#bip-0371" id="toc-bip-0371">BIP 371</a></li>
+      <li><a href="bip-0373.html#bip-0373" id="toc-bip-0373">BIP 373</a></li>
+      </ul></li>
+      <li><a href="peer-to-peer-network.html#peer-to-peer-network"
+      id="toc-peer-to-peer-network">Peer-to-Peer Network</a>
+      <ul>
+      <li><a href="bip-0014.html#bip-0014" id="toc-bip-0014">BIP 14</a></li>
+      <li><a href="bip-0031.html#bip-0031" id="toc-bip-0031">BIP 31</a></li>
+      <li><a href="bip-0035.html#bip-0035" id="toc-bip-0035">BIP 35</a></li>
+      <li><a href="bip-0037.html#bip-0037" id="toc-bip-0037">BIP 37</a></li>
+      <li><a href="bip-0061.html#bip-0061" id="toc-bip-0061">BIP 61</a></li>
+      <li><a href="bip-0111.html#bip-0111" id="toc-bip-0111">BIP 111</a></li>
+      <li><a href="bip-0130.html#bip-0130" id="toc-bip-0130">BIP 130</a></li>
+      <li><a href="bip-0133.html#bip-0133" id="toc-bip-0133">BIP 133</a></li>
+      <li><a href="bip-0144.html#bip-0144" id="toc-bip-0144">BIP 144</a></li>
+      <li><a href="bip-0152.html#bip-0152" id="toc-bip-0152">BIP 152</a></li>
+      <li><a href="bip-0155.html#bip-0155" id="toc-bip-0155">BIP 155</a></li>
+      <li><a href="bip-0157.html#bip-0157" id="toc-bip-0157">BIP 157</a></li>
+      <li><a href="bip-0158.html#bip-0158" id="toc-bip-0158">BIP 158</a></li>
+      <li><a href="bip-0159.html#bip-0159" id="toc-bip-0159">BIP 159</a></li>
+      <li><a href="bip-0324.html#bip-0324" id="toc-bip-0324">BIP 324</a></li>
+      <li><a href="bip-0339.html#bip-0339" id="toc-bip-0339">BIP 339</a></li>
+      <li><a href="bip-0434.html#bip-0434" id="toc-bip-0434">BIP 434</a></li>
+      </ul></li>
+      <li><a href="mining-and-block-templates.html#mining-and-block-templates"
+      id="toc-mining-and-block-templates">Mining and Block Templates</a>
+      <ul>
+      <li><a href="bip-0022.html#bip-0022" id="toc-bip-0022">BIP 22</a></li>
+      <li><a href="bip-0023.html#bip-0023" id="toc-bip-0023">BIP 23</a></li>
+      <li><a href="bip-0145.html#bip-0145" id="toc-bip-0145">BIP 145</a></li>
+      </ul></li>
+      <li><a href="paying-people.html#paying-people"
+      id="toc-paying-people">Paying People</a>
+      <ul>
+      <li><a href="bip-0070.html#bip-0070" id="toc-bip-0070">BIP 70</a></li>
+      <li><a href="bip-0071.html#bip-0071" id="toc-bip-0071">BIP 71</a></li>
+      <li><a href="bip-0072.html#bip-0072" id="toc-bip-0072">BIP 72</a></li>
+      <li><a href="bip-0073.html#bip-0073" id="toc-bip-0073">BIP 73</a></li>
+      <li><a href="bip-0075.html#bip-0075" id="toc-bip-0075">BIP 75</a></li>
+      <li><a href="bip-0078.html#bip-0078" id="toc-bip-0078">BIP 78</a></li>
+      <li><a href="bip-0047.html#bip-0047" id="toc-bip-0047">BIP 47</a></li>
+      <li><a href="bip-0352.html#bip-0352" id="toc-bip-0352">BIP 352</a></li>
+      <li><a href="bip-0353.html#bip-0353" id="toc-bip-0353">BIP 353</a></li>
+      <li><a href="bip-0327.html#bip-0327" id="toc-bip-0327">BIP 327</a></li>
+      <li><a href="bip-0461.html#bip-0461" id="toc-bip-0461">BIP 461</a></li>
+      <li><a href="bip-0137.html#bip-0137" id="toc-bip-0137">BIP 137</a></li>
+      <li><a href="bip-0322.html#bip-0322" id="toc-bip-0322">BIP 322</a></li>
+      </ul></li>
+      <li><a
+      href="scripts-miniscript-and-policy.html#scripts-miniscript-and-policy"
+      id="toc-scripts-miniscript-and-policy">Scripts, Miniscript, and
+      Policy</a>
+      <ul>
+      <li><a href="bip-0011.html#bip-0011" id="toc-bip-0011">BIP 11</a></li>
+      <li><a href="bip-0067.html#bip-0067" id="toc-bip-0067">BIP 67</a></li>
+      <li><a href="bip-0069.html#bip-0069" id="toc-bip-0069">BIP 69</a></li>
+      <li><a href="bip-0125.html#bip-0125" id="toc-bip-0125">BIP 125</a></li>
+      <li><a href="bip-0433.html#bip-0433" id="toc-bip-0433">BIP 433</a></li>
+      <li><a href="bip-0388.html#bip-0388" id="toc-bip-0388">BIP 388</a></li>
+      </ul></li>
+      <li><a href="conclusion.html#conclusion"
+      id="toc-conclusion">Conclusion</a></li>
+      </ul>
+    </nav>
+    <div class="main">
+      <nav class="pager" aria-label="Nearby sections">
+        <a class="pager-prev" href="bip-0327.html" accesskey="p" rel="prev">BIP 327</a>
+        <a class="pager-next" href="bip-0137.html" accesskey="n" rel="next">BIP 137</a>
+      </nav>
+      <h2 data-number="13.11" id="bip-0461">BIP 461</h2>
+      <h3 data-number="13.11.1" id="bip-0461-abstract">Abstract</h3>
+      <p>This document specifies an ECDSA signing algorithm whose output
+      is fully determined by the secret key and the message being
+      signed. Its signatures are at most 70 bytes when DER encoded,
+      rather than 72 for an arbitrary valid ECDSA signature.</p>
+      <h3 data-number="13.11.2" id="bip-0461-motivation">Motivation</h3>
+      <p>Under current consensus rules, a valid ECDSA signature of any
+      message under any key has two degrees of freedom: the signer’s
+      free choice of nonce fixes <em>r</em><a href="#fn1"
+      class="footnote-ref" id="fnref1"
+      role="doc-noteref"><sup>1</sup></a>, and two possible values of
+      <em>s</em> follow from a specific <em>r</em>. A malicious signer
+      can exploit that freedom to generate signatures that leak key
+      material<a href="#fn2" class="footnote-ref" id="fnref2"
+      role="doc-noteref"><sup>2</sup></a>, but a standardized,
+      deterministic signing algorithm removes that freedom. Signers
+      expected to comply with such an algorithm cannot leak key material
+      without risking detection: a key holder can load the same secret
+      key into two independent signers, sign the same message on both,
+      and compare the results, as any difference reveals that at least
+      one signer is not following this specification.</p>
+      <p>The standardization of the deterministic algorithm is what
+      enables leak detection, as a nonstandard algorithm has no other
+      implementations to cross-check against.</p>
+      <h3 data-number="13.11.3"
+      id="bip-0461-definitions">Definitions</h3>
+      <ul>
+      <li>The value <em>(n - 1) / 2</em> is the <strong>half curve
+      order</strong>, where <em>n</em> is the order of the secp256k1
+      curve.</li>
+      <li>A given signature <em>(r, s)</em> is considered
+      <strong>low-<em>r</em></strong> when <em>r &lt;
+      2<sup>255</sup></em>, and is otherwise considered
+      <strong>high-<em>r</em></strong>.</li>
+      <li>A given signature <em>(r, s)</em> is considered
+      <strong>low-<em>s</em></strong> when <em>s</em> is less than or
+      equal to the half curve order, and is otherwise considered
+      <strong>high-<em>s</em></strong>.</li>
+      <li><strong>Low-<em>r</em> grinding</strong> is the process of
+      regenerating a signature with a new nonce until it is a
+      low-<em>r</em> signature.</li>
+      <li><strong>Low-<em>s</em> normalization</strong> is the process
+      of replacing a signature <em>(r, s)</em> with the equivalent
+      signature <em>(r, n - s)</em> if <em>(r, s)</em> is
+      high-<em>s</em>.<a href="#fn3" class="footnote-ref" id="fnref3"
+      role="doc-noteref"><sup>3</sup></a></li>
+      </ul>
+      <h3 data-number="13.11.4"
+      id="bip-0461-specification">Specification</h3>
+      <h4 data-number="13.11.4.1" id="bip-0461-notation">Notation</h4>
+      <p>The following conventions are used, with constants as defined
+      for <a href="https://www.secg.org/sec2-v2.pdf">secp256k1</a>.</p>
+      <ul>
+      <li><p>Lowercase variables represent integers, byte arrays, or
+      signatures:</p>
+      <ul>
+      <li>The constant <em>p</em> refers to the field size,
+      <em>0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEFFFFFC2F</em>.</li>
+      <li>The constant <em>n</em> refers to the curve order,
+      <em>0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141</em>.</li>
+      <li>The constant <em>half_order</em> refers to the half curve
+      order, <em>(n - 1) / 2</em>.</li>
+      <li>The constant <em>empty_bytestring</em> refers to the byte
+      array of length zero.</li>
+      <li>An ECDSA signature <em>sig</em> can be represented literally
+      by an integer pair <em>(r, s)</em>, with <em>0 &lt; r, s &lt;
+      n</em>.</li>
+      </ul></li>
+      <li><p>Points on the curve with equation <em>y<sup>2</sup> =
+      x<sup>3</sup> + 7</em> over the integers modulo <em>p</em>:</p>
+      <ul>
+      <li>The point at infinity is the identity element of the curve
+      group, and is the only point without X and Y coordinates.</li>
+      <li>The function <em>is_infinite(P)</em> returns whether or not
+      <em>P</em> is the point at infinity.</li>
+      <li><em>x(P)</em> and <em>y(P)</em> are integers in the range
+      <em>0..p-1</em> and refer to the X and Y coordinates of a point
+      <em>P</em> (assuming it is not infinity).</li>
+      <li>The constant <em>G</em> refers to the base point, for which
+      <em>x(G) =
+      0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798</em>
+      and <em>y(G) =
+      0x483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8</em>.</li>
+      <li>Addition of points refers to the usual <a
+      href="https://en.wikipedia.org/wiki/Elliptic_curve#The_group_law">elliptic
+      curve group operation</a>.</li>
+      <li><a
+      href="https://en.wikipedia.org/wiki/Elliptic_curve_point_multiplication">Multiplication
+      (⋅) of an integer and a point</a> refers to the repeated
+      application of the group operation.</li>
+      </ul></li>
+      <li><p>Functions and operations:</p>
+      <ul>
+      <li><em>||</em> refers to byte array concatenation.</li>
+      <li>The function <em>int(x)</em>, where <em>x</em> is a 32-byte
+      array, returns the 256-bit unsigned integer whose most significant
+      byte first encoding is <em>x</em>.</li>
+      <li>The function <em>bytes(l, x)</em>, where <em>x</em> is an
+      integer, returns the <em>l</em>-byte encoding of <em>x</em>, most
+      significant byte first.</li>
+      <li>The function <em>bytes_le(l, x)</em>, where <em>x</em> is an
+      integer, returns the <em>l</em>-byte encoding of <em>x</em>, least
+      significant byte first.</li>
+      <li>The function <em>fill_bytes(l, x)</em>, where <em>x</em> is a
+      byte, returns the length <em>l</em> byte array in which every byte
+      is <em>x</em>.</li>
+      <li>The function <em>hmac(k, m)</em>, where <em>k</em> and
+      <em>m</em> are byte arrays, returns HMAC-SHA256<a href="#fn4"
+      class="footnote-ref" id="fnref4"
+      role="doc-noteref"><sup>4</sup></a> with key <em>k</em> over
+      message <em>m</em>.</li>
+      <li><em>x<sup>-1</sup></em> refers to the modular multiplicative
+      inverse of the integer <em>x</em> modulo <em>n</em>.</li>
+      </ul></li>
+      </ul>
+      <h4 data-number="13.11.4.2"
+      id="bip-0461-algorithms">Algorithms</h4>
+      <p>This section specifies the following algorithms:</p>
+      <ul>
+      <li><em>nonce_rfc6979(sk, msghash, extra, count)</em> derives a
+      nonce deterministically.</li>
+      <li><em>sign(sk, msghash, extra)</em> produces an ECDSA signature
+      under a given additional data input.</li>
+      <li><em>verify(sig, P, msghash)</em> checks an ECDSA
+      signature.</li>
+      <li><em>DeterministicSign(sk, msghash)</em> grinds <em>sign</em>
+      until <em>r</em> is low and normalizes <em>s</em>.</li>
+      </ul>
+      <h5 data-number="13.11.4.2.1" id="bip-0461-nonce-derivation">Nonce
+      Derivation</h5>
+      <p>Input:</p>
+      <ul>
+      <li>The secret key <em>sk</em>: a 32-byte array</li>
+      <li>The message hash <em>msghash</em>: a 32-byte array</li>
+      <li>The additional data <em>extra</em>: a byte array, possibly
+      empty</li>
+      <li>The attempt counter <em>count</em>: an integer, <em>count
+      &gt;= 0</em></li>
+      </ul>
+      <p>The algorithm <em>nonce_rfc6979(sk, msghash, extra, count)</em>
+      is defined as:<a href="#fn5" class="footnote-ref" id="fnref5"
+      role="doc-noteref"><sup>5</sup></a></p>
+      <ul>
+      <li>Let <em>h = bytes(32, int(msghash) mod n)</em><a href="#fn6"
+      class="footnote-ref" id="fnref6"
+      role="doc-noteref"><sup>6</sup></a></li>
+      <li>Let <em>V = fill_bytes(32, 0x01)</em></li>
+      <li>Let <em>K = fill_bytes(32, 0x00)</em></li>
+      <li>Let <em>K = hmac(K, V || 0x00 || sk || h || extra)</em></li>
+      <li>Let <em>V = hmac(K, V)</em></li>
+      <li>Let <em>K = hmac(K, V || 0x01 || sk || h || extra)</em></li>
+      <li>Let <em>V = hmac(K, V)</em></li>
+      <li>Let <em>V = hmac(K, V)</em></li>
+      <li>For <em>j = 1, …, count</em>:
+      <ul>
+      <li>Let <em>K = hmac(K, V || 0x00)</em></li>
+      <li>Let <em>V = hmac(K, V)</em></li>
+      <li>Let <em>V = hmac(K, V)</em></li>
+      </ul></li>
+      <li>Return <em>V</em></li>
+      </ul>
+      <h5 data-number="13.11.4.2.2" id="bip-0461-ecdsa-signing">ECDSA
+      Signing</h5>
+      <p>Input:</p>
+      <ul>
+      <li>The secret key <em>sk</em>: a 32-byte array</li>
+      <li>The message hash <em>msghash</em>: a 32-byte array</li>
+      <li>The additional data <em>extra</em>: a byte array, possibly
+      empty</li>
+      </ul>
+      <p>The algorithm <em>sign(sk, msghash, extra)</em> is defined
+      as:</p>
+      <ul>
+      <li>Let <em>d = int(sk)</em></li>
+      <li>Fail if <em>d = 0</em> or <em>d &gt;= n</em></li>
+      <li>For <em>count = 0, 1, …, 2<sup>32</sup> - 1</em>:<a
+      href="#fn7" class="footnote-ref" id="fnref7"
+      role="doc-noteref"><sup>7</sup></a>
+      <ul>
+      <li>Let <em>nonce = nonce_rfc6979(sk, msghash, extra,
+      count)</em></li>
+      <li>Let <em>k = int(nonce)</em></li>
+      <li>Continue if <em>k = 0</em> or <em>k &gt;= n</em></li>
+      <li>Let <em>R = k⋅G</em></li>
+      <li>Let <em>r = x(R) mod n</em></li>
+      <li>Continue if <em>r = 0</em></li>
+      <li>Let <em>s = k<sup>-1</sup> </em> (d * r + int(msghash)) mod
+      n*</li>
+      <li>Continue if <em>s = 0</em></li>
+      <li>Return <em>(r, s)</em></li>
+      </ul></li>
+      <li>Fail</li>
+      </ul>
+      <h5 data-number="13.11.4.2.3"
+      id="bip-0461-ecdsa-verification">ECDSA Verification</h5>
+      <p>Input:</p>
+      <ul>
+      <li>The signature <em>sig</em>: <em>(r, s)</em></li>
+      <li>The public key <em>P</em>: a point</li>
+      <li>The message hash <em>msghash</em>: a 32-byte array</li>
+      </ul>
+      <p>The algorithm <em>verify(sig, P, msghash)</em> is defined
+      as:</p>
+      <ul>
+      <li>If <em>is_infinite(P)</em>:
+      <ul>
+      <li>Return <em>false</em></li>
+      </ul></li>
+      <li>If <em>x(P) &gt;= p</em> or <em>y(P) &gt;= p</em>:
+      <ul>
+      <li>Return <em>false</em></li>
+      </ul></li>
+      <li>If <em>y(P)<sup>2</sup> ≠ x(P)<sup>3</sup> + 7 mod p</em>:
+      <ul>
+      <li>Return <em>false</em></li>
+      </ul></li>
+      <li>Let <em>(r, s) = sig</em></li>
+      <li>If <em>r &lt;= 0</em> or <em>r &gt;= n</em>:
+      <ul>
+      <li>Return <em>false</em></li>
+      </ul></li>
+      <li>If <em>s &lt;= 0</em> or <em>s &gt;= n</em>:
+      <ul>
+      <li>Return <em>false</em></li>
+      </ul></li>
+      <li>Let <em>w = s<sup>-1</sup></em></li>
+      <li>Let <em>u<sub>1</sub> = w </em> int(msghash) mod n*</li>
+      <li>Let <em>u<sub>2</sub> = w </em> r mod n*</li>
+      <li>Let <em>R = u<sub>1</sub>⋅G + u<sub>2</sub>⋅P</em></li>
+      <li>If <em>is_infinite(R)</em>:
+      <ul>
+      <li>Return <em>false</em></li>
+      </ul></li>
+      <li>If <em>x(R) mod n ≠ r</em>:
+      <ul>
+      <li>Return <em>false</em></li>
+      </ul></li>
+      <li>Return <em>true</em></li>
+      </ul>
+      <h5 data-number="13.11.4.2.4"
+      id="bip-0461-deterministic-signing">Deterministic Signing</h5>
+      <p>Input:</p>
+      <ul>
+      <li>The secret key <em>sk</em>: a 32-byte array</li>
+      <li>The message hash <em>msghash</em>: a 32-byte array</li>
+      </ul>
+      <p>The algorithm <em>DeterministicSign(sk, msghash)</em> is
+      defined as follows. The <strong>grind counter</strong> is
+      <em>0</em> for the initial call to <em>sign</em>, which supplies
+      no additional data, and takes the value of the loop variable
+      <em>i</em> for every subsequent call.</p>
+      <ul>
+      <li>Fail if <em>int(sk) = 0</em> or <em>int(sk) &gt;= n</em></li>
+      <li>Let <em>(r, s) = sign(sk, msghash, empty_bytestring)</em><a
+      href="#fn8" class="footnote-ref" id="fnref8"
+      role="doc-noteref"><sup>8</sup></a></li>
+      <li>Let <em>i = 1</em></li>
+      <li>While <em>r &gt;= 2<sup>255</sup></em>:<a href="#fn9"
+      class="footnote-ref" id="fnref9"
+      role="doc-noteref"><sup>9</sup></a>
+      <ul>
+      <li>If <em>i &gt;= 2<sup>32</sup></em>:
+      <ul>
+      <li>Fail</li>
+      </ul></li>
+      <li>Let <em>extra = bytes_le(4, i) || fill_bytes(28, 0x00)</em><a
+      href="#fn10" class="footnote-ref" id="fnref10"
+      role="doc-noteref"><sup>10</sup></a></li>
+      <li>Let <em>(r, s) = sign(sk, msghash, extra)</em></li>
+      <li>Let <em>i = i + 1</em></li>
+      </ul></li>
+      <li>If <em>s &gt; half_order</em>:<a href="#fn11"
+      class="footnote-ref" id="fnref11"
+      role="doc-noteref"><sup>11</sup></a>
+      <ul>
+      <li>Let <em>s = n - s</em></li>
+      </ul></li>
+      <li>Let <em>P = int(sk)⋅G</em></li>
+      <li>If <em>verify((r, s), P, msghash)</em> returns <em>false</em>,
+      abort<a href="#fn12" class="footnote-ref" id="fnref12"
+      role="doc-noteref"><sup>12</sup></a></li>
+      <li>Return <em>(r, s)</em></li>
+      </ul>
+      <p>The predicate <em>r &gt;= 2<sup>255</sup></em> is equivalent to
+      testing that the most significant byte of <em>bytes(32, r)</em> is
+      greater than or equal to <em>0x80</em>.</p>
+      <h3 data-number="13.11.5" id="bip-0461-rationale">Rationale</h3>
+      <p>Bitcoin encodes ECDSA signatures in a strict DER form with an
+      additional 1-byte sighash flag, which serializes <em>r</em> and
+      <em>s</em> as arbitrary-length big-endian signed integers<a
+      href="#fn13" class="footnote-ref" id="fnref13"
+      role="doc-noteref"><sup>13</sup></a>. Their encoding being signed
+      means that even though every value of <em>r</em> and <em>s</em>
+      can be encoded in 32 bytes or less as an unsigned integer, a null
+      byte must be prepended if the most significant bit is set, raising
+      the maximum size to 33 bytes each. The maximum size of a DER
+      encoded ECDSA signature is 72 bytes, or 73 with the sighash
+      flag.</p>
+      <p>The signing algorithm as specified makes use of low-<em>r</em>
+      grinding and low-<em>s</em> normalization<a href="#fn14"
+      class="footnote-ref" id="fnref14"
+      role="doc-noteref"><sup>14</sup></a> to exclusively produce
+      low-<em>r</em> and low-<em>s</em> signatures. This produces
+      signatures with a maximum DER encoding size of 70 bytes, or 71
+      with the sighash flag.<a href="#fn15" class="footnote-ref"
+      id="fnref15" role="doc-noteref"><sup>15</sup></a> Against a signer
+      that normalizes <em>s</em> but does not grind, low-<em>r</em>
+      grinding saves on average 0.5 vbytes per signature in legacy
+      inputs and 0.125 vbytes in v0 segwit inputs.<a href="#fn16"
+      class="footnote-ref" id="fnref16"
+      role="doc-noteref"><sup>16</sup></a> In 2-of-3 P2SH inputs it
+      saves 2.5 vbytes on average, as a single high-<em>r</em> signature
+      pushes the input script’s length indicator from one byte to three.
+      The cost is rather cheap: low-<em>r</em> grinding requires an
+      additional signing operation and low-<em>s</em> normalization
+      requires a scalar subtraction. Uniform adoption is worthwhile
+      independently of the savings, as a signer that does not grind is
+      identifiable on-chain by its high-<em>r</em> signatures.<a
+      href="#fn17" class="footnote-ref" id="fnref17"
+      role="doc-noteref"><sup>17</sup></a></p>
+      <h4 data-number="13.11.5.1"
+      id="bip-0461-low-r-grinding">Low-<em>r</em> Grinding</h4>
+      <h5 data-number="13.11.5.1.1" id="bip-0461-why-rfc-6979">Why RFC
+      6979</h5>
+      <p>Grinding requires a nonce derivation that is deterministic in
+      the secret key and message, and that additionally accepts a
+      counter, so that a fresh and unrelated nonce can be derived for
+      the same key and message.<a href="#fn18" class="footnote-ref"
+      id="fnref18" role="doc-noteref"><sup>18</sup></a> RFC 6979
+      provides exactly this: it is the IETF’s standard deterministic
+      nonce derivation for ECDSA, and its section 3.6 admits an
+      additional data input, for which it names a signature counter as
+      an example:<a href="#fn19" class="footnote-ref" id="fnref19"
+      role="doc-noteref"><sup>19</sup></a></p>
+      <blockquote>
+      <p>It suffices that the additional data k’ is non-repeating (e.g.,
+      a signature counter or a monotonic clock) to ensure
+      “random-looking” signatures are indistinguishable, in a
+      cryptographic way, from plain (EC)DSA signatures.</p>
+      </blockquote>
+      <h5 data-number="13.11.5.1.2"
+      id="bip-0461-potential-alternate-grinding-methods">Potential
+      Alternate Grinding Methods</h5>
+      <p><strong>A fresh random nonce on each attempt.</strong> Drawing
+      each candidate nonce from a cryptographically secure random source
+      also yields unrelated nonces, and is a valid means of producing
+      low-<em>r</em> signatures. Such a method is not adopted because
+      the resulting signatures are not reproducible, which reopens the
+      exfiltration problem described in the Motivation. Randomness would
+      buy some protection against fault injection, which is why <a
+      href="https://github.com/bitcoin/bips/blob/master/bip-0340.mediawiki">BIP
+      340</a> recommends it for Schnorr signatures. Deterministic
+      derivation is nonetheless established practice for ECDSA in
+      Bitcoin, as RFC 6979 is libsecp256k1’s default nonce function and
+      Bitcoin Core requests it explicitly.<a href="#fn20"
+      class="footnote-ref" id="fnref20"
+      role="doc-noteref"><sup>20</sup></a></p>
+      <p><strong>Grinding for smaller <em>r</em>.</strong> In order for
+      a lower <em>r</em> value to save any space, it must be an entire
+      byte smaller, and thus must have the leading 9 bits unset rather
+      than just the leading bit. Computing such an <em>r</em> value
+      would take 512 signing operations on average, as opposed to the
+      two of regular low-<em>r</em> grinding.<a href="#fn21"
+      class="footnote-ref" id="fnref21"
+      role="doc-noteref"><sup>21</sup></a> Grinding for a smaller
+      <em>r</em> was deemed too expensive to be adopted widely. Because
+      few signers would do so, the signers that did would be
+      identifiable on-chain.<a href="#fn22" class="footnote-ref"
+      id="fnref22" role="doc-noteref"><sup>22</sup></a></p>
+      <p><strong>Speeding up grinding with the <em>λ</em>
+      endomorphism.</strong> It was suggested to use secp256k1’s
+      <em>λ</em> endomorphism to quickly compute alternative nonces.<a
+      href="#fn23" class="footnote-ref" id="fnref23"
+      role="doc-noteref"><sup>23</sup></a> Low-<em>r</em> grinding as
+      specified takes only two point multiplications on average. The
+      added complexity of using the <em>λ</em> endomorphism cannot
+      meaningfully improve on that.<a href="#fn24" class="footnote-ref"
+      id="fnref24" role="doc-noteref"><sup>24</sup></a></p>
+      <h3 data-number="13.11.6"
+      id="bip-0461-backward-compatibility">Backward Compatibility</h3>
+      <p>Signatures generated under this specification are normal valid
+      signatures and will verify under existing consensus rules, and
+      thus are fully backward compatible.</p>
+      <h3 data-number="13.11.7"
+      id="bip-0461-reference-implementation">Reference
+      Implementation</h3>
+      <p>For development and testing purposes, we provide a <a
+      href="bip-0461/">collection of test vectors in CSV format</a>, a
+      naive, highly inefficient, and non-constant time <a
+      href="bip-0461/reference.py">pure Python 3.8 reference
+      implementation of the signing and verification algorithm</a> as
+      well as the <a href="bip-0461/gen_test_vectors.py">script used to
+      generate the test vectors</a>. The reference implementation is for
+      demonstration purposes only and not to be used in production
+      environments.</p>
+      <h3 data-number="13.11.8" id="bip-0461-copyright">Copyright</h3>
+      <p>This BIP is licensed under the CC0-1.0 license.</p>
+      <pre><code>  BIP: 137
+  Layer: Applications
+  Title: Signatures of Messages using Private Keys
+  Authors: Christopher Gilliard &lt;christopher.gilliard@gmail.com&gt;
+  Status: Deployed
+  Type: Specification
+  Assigned: 2019-02-16
+  License: BSD-2-Clause</code></pre>
+      <section id="footnotes"
+      class="footnotes footnotes-end-of-document" role="doc-endnotes">
+      <hr />
+      <ol>
+      <li id="fn1"><p>Technically a signer selects a nonce <em>k</em>,
+      from which <em>r = x(k⋅G) mod n</em> follows. It cannot target a
+      particular <em>r</em> without solving the discrete logarithm
+      problem, and only about half the integers modulo <em>n</em> occur
+      as an <em>r</em> at all, since <em>r</em> must be the x-coordinate
+      of a curve point. What the signer has is free choice of
+      <em>k</em>, and so free choice among the <em>r</em> values that
+      result.<a href="#fnref1" class="footnote-back"
+      role="doc-backlink">↩︎</a></p></li>
+      <li id="fn2"><p><a href="https://darkskippy.com/">Dark Skippy</a>
+      is a method by which malicious signing device firmware embeds seed
+      material in the nonces of otherwise valid signatures, from which
+      an attacker who observes those signatures on-chain can recover the
+      seed. Raised in the context of this document by Craig Raw; see <a
+      href="https://github.com/bitcoin/bips/pull/2224#issuecomment-5114943404">this
+      comment</a>.<a href="#fnref2" class="footnote-back"
+      role="doc-backlink">↩︎</a></p></li>
+      <li id="fn3"><p>Low-<em>s</em> normalization preserves signature
+      validity: Let <em>(r, s)</em> be a high-<em>s</em> signature that
+      <em>verify</em> accepts for a public key <em>P</em> and message
+      hash <em>msghash</em>. Let <em>(r, s’)</em> be a low-<em>s</em>
+      signature with <em>s’ = n - s</em>, and let us consider whether
+      <em>verify</em> will accept it under <em>P</em> and
+      <em>msghash</em>. The checks on <em>P</em>, <em>msghash</em>, and
+      <em>r</em> do not involve <em>s</em> and are unchanged, and
+      <em>s’</em> passes the range check because <em>0 &lt; s &lt;
+      n</em> implies <em>0 &lt; n - s &lt; n</em>. Since <em>s’ ≡ -s
+      (mod n)</em>, <em>w’ = -w</em>, so <em>u<sub>1</sub>’ =
+      -u<sub>1</sub></em>, <em>u<sub>2</sub>’ = -u<sub>2</sub></em>, and
+      consequently <em>R’ = -R</em>. The x-coordinate of a finite point
+      is invariant under negation, so <em>x(R’) mod n = r</em>, and thus
+      <em>verify</em> accepts <em>(r, n - s)</em> and low-<em>s</em>
+      normalization preserves validity.<a href="#fnref3"
+      class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+      <li id="fn4"><p><a
+      href="https://www.rfc-editor.org/rfc/rfc2104">RFC 2104: HMAC:
+      Keyed-Hashing for Message Authentication</a>, instantiated with
+      SHA-256 as specified in <a
+      href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf">FIPS
+      180-4</a>.<a href="#fnref4" class="footnote-back"
+      role="doc-backlink">↩︎</a></p></li>
+      <li id="fn5"><p><em>K</em> and <em>V</em> are the internal state
+      variables of the HMAC-based generator specified in <a
+      href="https://www.rfc-editor.org/rfc/rfc6979#section-3.2">RFC 6979
+      section 3.2</a>, and carry its names. Both are 32-byte arrays
+      rather than curve points, and <em>K</em> is unrelated to the nonce
+      <em>k</em>.<a href="#fnref5" class="footnote-back"
+      role="doc-backlink">↩︎</a></p></li>
+      <li id="fn6"><p>This reduction is RFC 6979’s
+      <em>bits2octets(h1)</em>, required by <a
+      href="https://www.rfc-editor.org/rfc/rfc6979#section-3.2">section
+      3.2d</a>. It has no effect unless <em>int(msghash) &gt;= n</em>,
+      which occurs with probability about 1.27 · 2<sup>-128</sup>.
+      libsecp256k1 performs it as <code>msgmod32</code> in
+      <code>nonce_function_rfc6979</code>; see <a
+      href="https://github.com/bitcoin-core/secp256k1/blob/master/src/secp256k1.c">libsecp256k1
+      <code>src/secp256k1.c</code></a>. Bitcoin Core acquired the
+      reduction in v24.0, having fed the unreduced hash from v0.17.0
+      through v23.0.<a href="#fnref6" class="footnote-back"
+      role="doc-backlink">↩︎</a></p></li>
+      <li id="fn7"><p><em>count</em> advances the RFC 6979 generator
+      without changing <em>extra</em>, and is distinct from the grind
+      counter <em>i</em>. libsecp256k1 increments the same counter
+      whenever the derived nonce falls outside <em>[1, n-1]</em>, or the
+      resulting <em>r</em> or <em>s</em> is zero; see
+      <code>secp256k1_ecdsa_sign_inner</code> in <a
+      href="https://github.com/bitcoin-core/secp256k1/blob/master/src/secp256k1.c">libsecp256k1
+      <code>src/secp256k1.c</code></a>, which retries in both cases
+      rather than failing. Each of those conditions has probability on
+      the order of 2<sup>-128</sup> or less, so <em>count</em> is 0 for
+      every signature produced in practice. Because <em>sign</em>
+      rejects an out-of-range secret key, and <em>DeterministicSign</em>
+      rejects one before the loop is entered, no secret key makes every
+      attempt fail, so the loop’s <em>Fail</em> branch is unreachable in
+      practice. An implementation may therefore omit the retry and fail
+      on the first unusable nonce instead. Retrying is recommended and
+      costs nothing, and neither choice affects the test vectors or
+      interoperability.<a href="#fnref7" class="footnote-back"
+      role="doc-backlink">↩︎</a></p></li>
+      <li id="fn8"><p>Omitting the additional data makes RFC 6979 hash a
+      64-byte seed rather than a 96-byte one, so grind counter
+      <em>0</em> does not produce the nonce that 32 null bytes would.
+      See <a
+      href="https://github.com/bitcoin-core/secp256k1/blob/master/src/secp256k1.c">libsecp256k1
+      <code>src/secp256k1.c</code></a>,
+      <code>nonce_function_rfc6979</code>, which notes that the argument
+      mixtures have distinct lengths and so cannot emulate one
+      another.<a href="#fnref8" class="footnote-back"
+      role="doc-backlink">↩︎</a></p></li>
+      <li id="fn9"><p>For an event of probability <em>q</em>, the
+      expected number of attempts before the first success is
+      1/<em>q</em>. A low <em>r</em> arises with probability
+      approximately 1/2, so grinding as specified takes two attempts on
+      average, needs more than <em>j</em> attempts with probability
+      2<sup>-j</sup>, and terminates with probability 1; Bitcoin Core
+      allots a 32-bit counter, which cannot be exhausted in practice.
+      Grinding for an <em>r</em> a whole byte smaller instead has
+      <em>q</em> = 2<sup>-9</sup>, giving 512 attempts on average. That
+      threshold is nine bits rather than eight because DER restores the
+      padding byte whenever the leading content byte has its most
+      significant bit set, so <em>r</em> must fall below 2<sup>247</sup>
+      rather than 2<sup>248</sup>.<a href="#fnref9"
+      class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+      <li id="fn10"><p>The little-endian counter is an artifact of
+      <code>CKey::Sign</code> writing the counter into a 32-byte entropy
+      buffer with <code>WriteLE32</code>; see <a
+      href="https://github.com/bitcoin/bitcoin/blob/master/src/key.cpp">Bitcoin
+      Core <code>src/key.cpp</code></a>.<a href="#fnref10"
+      class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+      <li id="fn11"><p><a
+      href="https://github.com/bitcoin-core/secp256k1/blob/master/src/ecdsa_impl.h">libsecp256k1
+      <code>src/ecdsa_impl.h</code></a>,
+      <code>secp256k1_ecdsa_sig_sign</code>:
+      <code>high = secp256k1_scalar_is_high(sigs); secp256k1_scalar_cond_negate(sigs, high);</code><a
+      href="#fnref11" class="footnote-back"
+      role="doc-backlink">↩︎</a></p></li>
+      <li id="fn12"><p>Verifying the signature before leaving the signer
+      prevents random or attacker provoked computation errors. This
+      prevents publishing invalid signatures which may leak information
+      about the secret key. It is recommended, but can be omitted if the
+      computation cost is prohibitive, at the cost of detecting faults
+      in the signing computation. The preceding wording is taken from
+      the equivalent step in the signing algorithm of <a
+      href="https://github.com/bitcoin/bips/blob/master/bip-0340.mediawiki">BIP
+      340</a>, which is licensed under BSD-2-Clause. Bitcoin Core
+      performs the check unconditionally in <a
+      href="https://github.com/bitcoin/bitcoin/blob/master/src/key.cpp"><code>CKey::Sign</code></a>.
+      Because the check cannot alter the returned signature, omitting it
+      affects neither the test vectors nor interoperability.<a
+      href="#fnref12" class="footnote-back"
+      role="doc-backlink">↩︎</a></p></li>
+      <li id="fn13"><p><a
+      href="https://github.com/bitcoin/bips/blob/master/bip-0066.mediawiki">BIP
+      66: Strict DER signatures</a>.<a href="#fnref13"
+      class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+      <li id="fn14"><p>Note that transactions with high-<em>s</em>
+      signatures are valid but currently will not be relayed based on
+      standard policy: see <a
+      href="https://github.com/bitcoin/bitcoin/blob/master/src/policy/policy.h">Bitcoin
+      Core <code>src/policy/policy.h</code></a>.<a href="#fnref14"
+      class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+      <li id="fn15"><p>A signer that normalizes <em>s</em> but does not
+      grind falls between the two bounds, at 71 bytes of DER. <a
+      href="https://github.com/bitcoin/bips/blob/master/bip-0062.mediawiki">BIP
+      62</a>, “DER encoding”, gives that case as “the total signature
+      size being at most 72 bytes (and on average 71.494 bytes)”,
+      counting the sighash flag. The average falls slightly below 71.5
+      because <em>r</em> occasionally encodes in fewer than 32 bytes.<a
+      href="#fnref15" class="footnote-back"
+      role="doc-backlink">↩︎</a></p></li>
+      <li id="fn16"><p><a
+      href="https://bitcoinops.org/en/topics/low-r-grinding/">Bitcoin
+      Optech: Low-r grinding</a>.<a href="#fnref16"
+      class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+      <li id="fn17"><p>See, e.g., <a
+      href="https://github.com/bitcoin/bitcoin/pull/13666#issuecomment-406053492">this
+      comment</a> and the surrounding discussion in the pull request
+      that introduced grinding to Bitcoin Core.<a href="#fnref17"
+      class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+      <li id="fn18"><p>Two published signatures whose nonces stand in a
+      relation an attacker can find will leak the secret key. Neither
+      the intermediate attempts of a grind nor the counter that produced
+      the successful one is published, so the constraint binds across
+      messages rather than within a single grind loop; RFC 6979
+      satisfies it in both directions in any case. A fresh nonce from a
+      cryptographically secure random source on each attempt also
+      satisfies it, though the resulting signatures are not
+      reproducible.<a href="#fnref18" class="footnote-back"
+      role="doc-backlink">↩︎</a></p></li>
+      <li id="fn19"><p><a
+      href="https://www.rfc-editor.org/rfc/rfc6979">RFC 6979:
+      Deterministic Usage of the Digital Signature Algorithm (DSA) and
+      Elliptic Curve Digital Signature Algorithm (ECDSA)</a>. The
+      additional data input and the non-repetition requirement are given
+      in <a
+      href="https://www.rfc-editor.org/rfc/rfc6979#section-3.6">section
+      3.6</a>.<a href="#fnref19" class="footnote-back"
+      role="doc-backlink">↩︎</a></p></li>
+      <li id="fn20"><p><code>secp256k1_nonce_function_default</code> is
+      <code>nonce_function_rfc6979</code>; see <a
+      href="https://github.com/bitcoin-core/secp256k1/blob/master/src/secp256k1.c">libsecp256k1
+      <code>src/secp256k1.c</code></a>. Bitcoin Core passes
+      <code>secp256k1_nonce_function_rfc6979</code> to
+      <code>secp256k1_ecdsa_sign</code> in <a
+      href="https://github.com/bitcoin/bitcoin/blob/master/src/key.cpp"><code>CKey::Sign</code></a>.<a
+      href="#fnref20" class="footnote-back"
+      role="doc-backlink">↩︎</a></p></li>
+      <li id="fn21"><p>For an event of probability <em>q</em>, the
+      expected number of attempts before the first success is
+      1/<em>q</em>. A low <em>r</em> arises with probability
+      approximately 1/2, so grinding as specified takes two attempts on
+      average, needs more than <em>j</em> attempts with probability
+      2<sup>-j</sup>, and terminates with probability 1; Bitcoin Core
+      allots a 32-bit counter, which cannot be exhausted in practice.
+      Grinding for an <em>r</em> a whole byte smaller instead has
+      <em>q</em> = 2<sup>-9</sup>, giving 512 attempts on average. That
+      threshold is nine bits rather than eight because DER restores the
+      padding byte whenever the leading content byte has its most
+      significant bit set, so <em>r</em> must fall below 2<sup>247</sup>
+      rather than 2<sup>248</sup>.<a href="#fnref21"
+      class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+      <li id="fn22"><p><a
+      href="https://github.com/bitcoin/bitcoin/pull/13666">Bitcoin Core
+      PR #13666, “Always create signatures with Low R values”</a>,
+      released in <a
+      href="https://bitcoincore.org/en/releases/0.17.0/">Bitcoin Core
+      v0.17.0</a>. The review discussion also considered grinding for
+      even smaller <em>r</em> values; see <a
+      href="https://github.com/bitcoin/bitcoin/pull/13666#issuecomment-405116700">this
+      comment</a>.<a href="#fnref22" class="footnote-back"
+      role="doc-backlink">↩︎</a></p></li>
+      <li id="fn23"><p><a
+      href="https://github.com/bitcoin/bitcoin/pull/13666#issuecomment-405116700">Suggested
+      during review of the pull request that introduced grinding to
+      Bitcoin Core</a>; the replies that follow discuss the nonce
+      distribution it would produce.<a href="#fnref23"
+      class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+      <li id="fn24"><p>A single point multiplication for the nonce
+      <em>k</em> also yields the <em>r</em> values belonging to
+      <em>λk</em> and <em>λ</em><sup>2</sup><em>k</em>, where <em>λ</em>
+      is a primitive cube root of unity modulo the group order; see <a
+      href="https://github.com/bitcoin-core/secp256k1/blob/master/src/scalar_impl.h">libsecp256k1
+      <code>src/scalar_impl.h</code></a>,
+      <code>secp256k1_const_lambda</code>. Since a signer must compute
+      one point multiplication in any case, this saves at most one per
+      signature, and capturing it requires curve arithmetic outside the
+      signing routine.<a href="#fnref24" class="footnote-back"
+      role="doc-backlink">↩︎</a></p></li>
+      </ol>
+      </section>
+      <nav class="pager pager-bottom" aria-label="Nearby sections">
+        <a class="pager-prev" href="bip-0327.html" rel="prev">BIP 327</a>
+        <a class="pager-next" href="bip-0137.html" rel="next">BIP 137</a>
+      </nav>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var btn = document.getElementById("toc-toggle");
+      var toc = document.getElementById("TOC");
+      var page = (location.pathname.split("/").pop() || "index.html");
+      if (toc) {
+        toc.querySelectorAll("a").forEach(function (a) {
+          var href = a.getAttribute("href") || "";
+          if (href.split("#")[0] === page) a.classList.add("current");
+        });
+        var current = toc.querySelector("a.current");
+        if (current) current.scrollIntoView({ block: "center" });
+      }
+      document.querySelectorAll(".main h1[id], .main h2[id], .main h3[id], .main h4[id], .main h5[id], .main h6[id]").forEach(function (h) {
+        if (h.querySelector(".header-anchor")) return;
+        var a = document.createElement("a");
+        a.className = "header-anchor";
+        a.href = "#" + h.id;
+        a.setAttribute("aria-label", "Link to this heading");
+        a.textContent = "\u00B6";
+        h.appendChild(a);
+      });
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        var open = document.body.classList.toggle("toc-open");
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      toc && toc.addEventListener("click", function (e) {
+        if (e.target.closest("a") && window.matchMedia("(max-width: 879px)").matches) {
+          document.body.classList.remove("toc-open");
+          btn.setAttribute("aria-expanded", "false");
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

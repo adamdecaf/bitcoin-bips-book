@@ -152,7 +152,9 @@
       <li><a href="bip-0384.html#bip-0384" id="toc-bip-0384">BIP 384</a></li>
       <li><a href="bip-0385.html#bip-0385" id="toc-bip-0385">BIP 385</a></li>
       <li><a href="bip-0386.html#bip-0386" id="toc-bip-0386">BIP 386</a></li>
+      <li><a href="bip-0394.html#bip-0394" id="toc-bip-0394">BIP 394</a></li>
       <li><a href="bip-0387.html#bip-0387" id="toc-bip-0387">BIP 387</a></li>
+      <li><a href="bip-0389.html#bip-0389" id="toc-bip-0389">BIP 389</a></li>
       <li><a href="bip-0379.html#bip-0379" id="toc-bip-0379">BIP 379</a></li>
       </ul></li>
       <li><a
@@ -205,6 +207,7 @@
       <li><a href="bip-0352.html#bip-0352" id="toc-bip-0352">BIP 352</a></li>
       <li><a href="bip-0353.html#bip-0353" id="toc-bip-0353">BIP 353</a></li>
       <li><a href="bip-0327.html#bip-0327" id="toc-bip-0327">BIP 327</a></li>
+      <li><a href="bip-0461.html#bip-0461" id="toc-bip-0461">BIP 461</a></li>
       <li><a href="bip-0137.html#bip-0137" id="toc-bip-0137">BIP 137</a></li>
       <li><a href="bip-0322.html#bip-0322" id="toc-bip-0322">BIP 322</a></li>
       </ul></li>
@@ -217,6 +220,7 @@
       <li><a href="bip-0067.html#bip-0067" id="toc-bip-0067">BIP 67</a></li>
       <li><a href="bip-0069.html#bip-0069" id="toc-bip-0069">BIP 69</a></li>
       <li><a href="bip-0125.html#bip-0125" id="toc-bip-0125">BIP 125</a></li>
+      <li><a href="bip-0433.html#bip-0433" id="toc-bip-0433">BIP 433</a></li>
       <li><a href="bip-0388.html#bip-0388" id="toc-bip-0388">BIP 388</a></li>
       </ul></li>
       <li><a href="conclusion.html#conclusion"
@@ -225,11 +229,11 @@
     </nav>
     <div class="main">
       <nav class="pager" aria-label="Nearby sections">
-        <a class="pager-prev" href="bip-0125.html" accesskey="p" rel="prev">BIP 125</a>
+        <a class="pager-prev" href="bip-0433.html" accesskey="p" rel="prev">BIP 433</a>
         <a class="pager-next" href="conclusion.html" accesskey="n" rel="next">Conclusion</a>
       </nav>
-      <h2 data-number="14.5" id="bip-0388">BIP 388</h2>
-      <h3 data-number="14.5.1" id="bip-0388-abstract">Abstract</h3>
+      <h2 data-number="14.6" id="bip-0388">BIP 388</h2>
+      <h3 data-number="14.6.1" id="bip-0388-abstract">Abstract</h3>
       <p>Software wallets and hardware signing devices typically
       partition funds into separate “accounts”. When signing or
       visualizing a transaction, aggregate flows of funds of all
@@ -251,9 +255,9 @@
       descriptor is trivial, and the reverse process is easy for
       supported descriptors, because the language is kept similar to
       that of output script descriptors.</p>
-      <h3 data-number="14.5.2" id="bip-0388-copyright">Copyright</h3>
+      <h3 data-number="14.6.2" id="bip-0388-copyright">Copyright</h3>
       <p>This BIP is licensed under the BSD 2-clause license.</p>
-      <h3 data-number="14.5.3" id="bip-0388-motivation">Motivation</h3>
+      <h3 data-number="14.6.3" id="bip-0388-motivation">Motivation</h3>
       <p><em><a href="bip-0380.mediawiki" class="wikilink" title="Output Script Descriptors">Output
       Script Descriptors</a></em> were introduced in Bitcoin Core as a
       way to represent collections of output scripts. It is a general
@@ -291,13 +295,13 @@
       <em>policy</em> language, a higher level language that can be
       compiled to
       <a href="bip-0379.md" class="wikilink" title="miniscript">miniscript</a>.</p>
-      <h4 data-number="14.5.3.1"
+      <h4 data-number="14.6.3.1"
       id="bip-0388-security-privacy-and-ux-concerns-for-hardware-signing-devices">Security,
       privacy and UX concerns for hardware signing devices</h4>
       <p>The usage of complex scripts presents challenges in terms of
       both security and user experience for a hardware signing
       device.</p>
-      <h5 data-number="14.5.3.1.1"
+      <h5 data-number="14.6.3.1.1"
       id="bip-0388-security-issues">Security issues</h5>
       <p>Hardware signing devices strive to guarantee that no action can
       be performed without the user’s consent as long as the user
@@ -316,7 +320,7 @@
       <p>This makes it impossible for an attacker to surreptitiously
       modify the policy, therefore stealing or burning the user’s
       funds.</p>
-      <h5 data-number="14.5.3.1.2"
+      <h5 data-number="14.6.3.1.2"
       id="bip-0388-avoiding-key-reuse">Avoiding key reuse</h5>
       <p>Reusing public keys within a script is a source of malleability
       when using miniscript policies, which has potential security
@@ -337,7 +341,7 @@
       not reuse extended public keys among different wallet accounts.
       This is still very important, but the responsibility is left to
       the users and their software wallet.</p>
-      <h5 data-number="14.5.3.1.3" id="bip-0388-ux-issues">UX
+      <h5 data-number="14.6.3.1.3" id="bip-0388-ux-issues">UX
       issues</h5>
       <p>Miniscript (and taproot trees) allow substantially more complex
       spending policies. It is a challenge to ensure that the user can
@@ -358,7 +362,7 @@
       user to carefully verify all the details of the spending policies
       using the hardware signer’s screen is a prerequisite for security
       in adversarial environments.</p>
-      <h4 data-number="14.5.3.2"
+      <h4 data-number="14.6.3.2"
       id="bip-0388-policy-registration-as-a-solution">Policy
       registration as a solution</h4>
       <p>A solution to address the security concerns, and part of the UX
@@ -412,7 +416,7 @@
       long as the policy registration was executed securely, hardware
       signing devices can provide a user experience similar to the usual
       one for single-signature transactions.</p>
-      <h4 data-number="14.5.3.3"
+      <h4 data-number="14.6.3.3"
       id="bip-0388-avoiding-blowup-in-descriptor-size">Avoiding blowup
       in descriptor size</h4>
       <p>While reusing a pubkey in different branches of a miniscript is
@@ -444,16 +448,16 @@
       list helps to keep the size of the wallet policy small, which is
       crucial to allow human inspection during the registration
       flow.</p>
-      <h3 data-number="14.5.4"
+      <h3 data-number="14.6.4"
       id="bip-0388-specification">Specification</h3>
       <p>This section formally defines wallet policies, and how they
       relate to output script descriptors.</p>
-      <h4 data-number="14.5.4.1" id="bip-0388-formal-definition">Formal
+      <h4 data-number="14.6.4.1" id="bip-0388-formal-definition">Formal
       definition</h4>
       <p>A <em>wallet policy</em> is composed of a <em>wallet descriptor
       template</em>, together with a vector of <em>key information
       items</em>.</p>
-      <h5 data-number="14.5.4.1.1"
+      <h5 data-number="14.6.4.1.1"
       id="bip-0388-wallet-descriptor-template">Wallet descriptor
       template</h5>
       <p>A <em>wallet descriptor template</em> is a <code>SCRIPT</code>
@@ -550,7 +554,7 @@
       formally defined in this version of the document (pending
       standardization), it is straightforward to adapt this approach by
       adding additional <code>SCRIPT</code> expressions.</p>
-      <h5 data-number="14.5.4.1.2"
+      <h5 data-number="14.6.4.1.2"
       id="bip-0388-key-information-vector">Key information vector</h5>
       <p>Each element of the key origin information vector is a
       <code>KEY_INFO</code> expression, containing an extended public
@@ -573,7 +577,7 @@
       public key (as defined in
       <a href="bip-0032.mediawiki" class="wikilink" title="BIP-32">BIP-32</a>).</li>
       </ul>
-      <h5 data-number="14.5.4.1.3"
+      <h5 data-number="14.6.4.1.3"
       id="bip-0388-additional-rules">Additional rules</h5>
       <p>A wallet policy must have at least one key placeholder and the
       corresponding key.</p>
@@ -597,7 +601,7 @@
       before an occurrence of <code>@j</code> for some
       <code>j &lt; i</code>; for example, the first placeholder is
       always <code>@0</code>, the next one is <code>@1</code>, etc.</p>
-      <h4 data-number="14.5.4.2"
+      <h4 data-number="14.6.4.2"
       id="bip-0388-descriptor-derivation">Descriptor derivation</h4>
       <p>From a wallet descriptor template (and the associated vector of
       key information items), one can therefore obtain the corresponding
@@ -613,7 +617,7 @@
       <code>["[d34db33f/44'/0'/0']xpub6ERApfZwUNrhLCkDtcHTcxd75RbzS1ed54G1LkBUHQVHQKqhMkhgbmJbZRkrgZw4koxb5JaHWkY4ALHY2grBGRjaDMzQLcgJvLJuZZvRcEL"]</code>
       produces the following multipath descriptor:</p>
       <p><code>pkh([d34db33f/44'/0'/0']xpub6ERApfZwUNrhLCkDtcHTcxd75RbzS1ed54G1LkBUHQVHQKqhMkhgbmJbZRkrgZw4koxb5JaHWkY4ALHY2grBGRjaDMzQLcgJvLJuZZvRcEL/&lt;0;1&gt;/*)</code></p>
-      <h4 data-number="14.5.4.3"
+      <h4 data-number="14.6.4.3"
       id="bip-0388-implementation-guidelines">Implementation
       guidelines</h4>
       <p>It is acceptable to implement only a subset of the possible
@@ -637,7 +641,7 @@
       to permanent loss of funds. Unlike the seed, leaking such backups
       only affects the privacy of the user, but it does not allow the
       attacker to steal funds.</p>
-      <h4 data-number="14.5.4.4"
+      <h4 data-number="14.6.4.4"
       id="bip-0388-optional-derivation-paths">Optional derivation
       paths</h4>
       <p>In order to allow supporting legacy derivation schemes (for
@@ -666,7 +670,7 @@
       pubkey to be repeated in every output generated from the policy,
       which would result in a total loss of privacy.</li>
       </ul>
-      <h3 data-number="14.5.5" id="bip-0388-examples">Examples</h3>
+      <h3 data-number="14.6.5" id="bip-0388-examples">Examples</h3>
       <p>In the examples in this section, the vector of key information
       items is omitted. See the test vectors below for complete
       examples.</p>
@@ -699,9 +703,9 @@
       - A singlesig wallet with automatic inheritance to a timelocked
       2-of-3 multisig of family members.</li>
       </ul>
-      <h3 data-number="14.5.6" id="bip-0388-test-vectors">Test
+      <h3 data-number="14.6.6" id="bip-0388-test-vectors">Test
       Vectors</h3>
-      <h4 data-number="14.5.6.1" id="bip-0388-valid-policies">Valid
+      <h4 data-number="14.6.6.1" id="bip-0388-valid-policies">Valid
       policies</h4>
       <p><a href="bip-0044.mediawiki" class="wikilink" title="BIP-44">BIP-44</a>,
       first account</p>
@@ -754,7 +758,7 @@
       <p><code>Descriptor template: tr(musig(@0,@1,@2)/**,{and_v(v:pk(musig(@0,@1)/**),older(12960)),{and_v(v:pk(musig(@0,@2)/**),older(12960)),and_v(v:pk(musig(@1,@2)/**),older(12960))}})</code><br />
       <code>Keys info: ["[6738736c/48'/0'/0'/100']xpub6FC1fXFP1GXQpyRFfSE1vzzySqs3Vg63bzimYLeqtNUYbzA87kMNTcuy9ubr7MmavGRjW2FRYHP4WGKjwutbf1ghgkUW9H7e3ceaPLRcVwa", "[b2b1f0cf/44'/0'/0'/100']xpub6EYajCJHe2CK53RLVXrN14uWoEttZgrRSaRztujsXg7yRhGtHmLBt9ot9Pd5ugfwWEu6eWyJYKSshyvZFKDXiNbBcoK42KRZbxwjRQpm5Js", "[a666a867/44'/0'/0'/100']xpub6Dgsze3ujLi1EiHoCtHFMS9VLS1UheVqxrHGfP7sBJ2DBfChEUHV4MDwmxAXR2ayeytpwm3zJEU3H3pjCR6q6U5sP2p2qzAD71x9z5QShK2"]</code><br />
       <code>Descriptor: tr(musig([6738736c/48'/0'/0'/100']xpub6FC1fXFP1GXQpyRFfSE1vzzySqs3Vg63bzimYLeqtNUYbzA87kMNTcuy9ubr7MmavGRjW2FRYHP4WGKjwutbf1ghgkUW9H7e3ceaPLRcVwa,[b2b1f0cf/44'/0'/0'/100']xpub6EYajCJHe2CK53RLVXrN14uWoEttZgrRSaRztujsXg7yRhGtHmLBt9ot9Pd5ugfwWEu6eWyJYKSshyvZFKDXiNbBcoK42KRZbxwjRQpm5Js,[a666a867/44'/0'/0'/100']xpub6Dgsze3ujLi1EiHoCtHFMS9VLS1UheVqxrHGfP7sBJ2DBfChEUHV4MDwmxAXR2ayeytpwm3zJEU3H3pjCR6q6U5sP2p2qzAD71x9z5QShK2)/&lt;0;1&gt;/*,{and_v(v:pk(musig([6738736c/48'/0'/0'/100']xpub6FC1fXFP1GXQpyRFfSE1vzzySqs3Vg63bzimYLeqtNUYbzA87kMNTcuy9ubr7MmavGRjW2FRYHP4WGKjwutbf1ghgkUW9H7e3ceaPLRcVwa,[b2b1f0cf/44'/0'/0'/100']xpub6EYajCJHe2CK53RLVXrN14uWoEttZgrRSaRztujsXg7yRhGtHmLBt9ot9Pd5ugfwWEu6eWyJYKSshyvZFKDXiNbBcoK42KRZbxwjRQpm5Js)/&lt;0;1&gt;/*),older(12960)),{and_v(v:pk(musig([6738736c/48'/0'/0'/100']xpub6FC1fXFP1GXQpyRFfSE1vzzySqs3Vg63bzimYLeqtNUYbzA87kMNTcuy9ubr7MmavGRjW2FRYHP4WGKjwutbf1ghgkUW9H7e3ceaPLRcVwa,[a666a867/44'/0'/0'/100']xpub6Dgsze3ujLi1EiHoCtHFMS9VLS1UheVqxrHGfP7sBJ2DBfChEUHV4MDwmxAXR2ayeytpwm3zJEU3H3pjCR6q6U5sP2p2qzAD71x9z5QShK2)/&lt;0;1&gt;/*),older(12960)),and_v(v:pk(musig([b2b1f0cf/44'/0'/0'/100']xpub6EYajCJHe2CK53RLVXrN14uWoEttZgrRSaRztujsXg7yRhGtHmLBt9ot9Pd5ugfwWEu6eWyJYKSshyvZFKDXiNbBcoK42KRZbxwjRQpm5Js,[a666a867/44'/0'/0'/100']xpub6Dgsze3ujLi1EiHoCtHFMS9VLS1UheVqxrHGfP7sBJ2DBfChEUHV4MDwmxAXR2ayeytpwm3zJEU3H3pjCR6q6U5sP2p2qzAD71x9z5QShK2)/&lt;0;1&gt;/*),older(12960))}})</code></p>
-      <h4 data-number="14.5.6.2" id="bip-0388-invalid-policies">Invalid
+      <h4 data-number="14.6.6.2" id="bip-0388-invalid-policies">Invalid
       policies</h4>
       <p>The following descriptor templates are invalid:</p>
       <ul>
@@ -782,7 +786,7 @@
       </ul>
       <p>Remark: some of the examples of invalid descriptor templates
       may be valid via optional extensions.</p>
-      <h3 data-number="14.5.7"
+      <h3 data-number="14.6.7"
       id="bip-0388-backwards-compatibility">Backwards Compatibility</h3>
       <p>The <code>@</code> character used for key placeholders is not
       part of the syntax of output script descriptors, therefore any
@@ -799,7 +803,7 @@
       <p>Software wallets are recommended to allow exporting plain
       descriptors for the purposes of interoperability with software not
       using wallet policies.</p>
-      <h3 data-number="14.5.8"
+      <h3 data-number="14.6.8"
       id="bip-0388-reference-implementation">Reference
       Implementation</h3>
       <p>Wallet policies are implemented in</p>
@@ -828,7 +832,7 @@
       wallet policies, and the conversion to/from output script
       descriptors. The reference implementation is for demonstration
       purposes only and not to be used in production environments.</p>
-      <h3 data-number="14.5.9" id="bip-0388-changelog">Changelog</h3>
+      <h3 data-number="14.6.9" id="bip-0388-changelog">Changelog</h3>
       <ul>
       <li><strong>1.1.0</strong> (2024-11):
       <ul>
@@ -845,13 +849,13 @@
       <li>First draft.</li>
       </ul></li>
       </ul>
-      <h3 data-number="14.5.10" id="bip-0388-footnotes">Footnotes</h3>
-      <h3 data-number="14.5.11"
+      <h3 data-number="14.6.10" id="bip-0388-footnotes">Footnotes</h3>
+      <h3 data-number="14.6.11"
       id="bip-0388-acknowledgments">Acknowledgments</h3>
       <p>The authors would like to thank the people who provided
       feedback in the bitcoin-dev list, and in person.</p>
       <nav class="pager pager-bottom" aria-label="Nearby sections">
-        <a class="pager-prev" href="bip-0125.html" rel="prev">BIP 125</a>
+        <a class="pager-prev" href="bip-0433.html" rel="prev">BIP 433</a>
         <a class="pager-next" href="conclusion.html" rel="next">Conclusion</a>
       </nav>
     </div>
