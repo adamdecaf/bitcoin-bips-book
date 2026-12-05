@@ -269,8 +269,8 @@
       replacing the constant <em>1</em> that is xored into the checksum
       at the end with <em>0x2bc830a3</em>. The resulting checksum
       verification and creation algorithm (in Python, cf. the code in <a
-      href="https://github.com/bitcoin/bips/blob/master/bip-0173.mediawiki#Bech32%7CBIP173">Bech32
-      section</a>):</p>
+      href="https://github.com/bitcoin/bips/blob/master/bip-0173.mediawiki#bech32">BIP173
+      Bech32 section</a>):</p>
       <pre><code>BECH32M_CONST = 0x2bc830a3
 
 def bech32m_polymod(values):

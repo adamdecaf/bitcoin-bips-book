@@ -3,10 +3,12 @@
 This book was built from the following commit of [bitcoin/bips](https://github.com/bitcoin/bips). Closed and withdrawn proposals are omitted so the book stays readable. If something here disagrees with upstream, upstream wins.
 
 ```
-commit 1c7f8c0385d6984efd52e6e05f9cc087f9608b54
-Merge: 78255e0 da6d908
+commit c597d68e983096f623817c9feb1692d46722eb89
+Merge: 7fe006f1 e8603368
 Author: Jon Atack <jon@atack.com>
-Date:   Thu Dec 3 18:19:32 2026 -0600
+Date:   Fri Dec 4 13:10:18 2026 -0600
 
-    Merge pull request #2383 from NicolasDorier/bip78-remove-btcpay-implementation
+    Merge pull request #2323 from fametrano/bip352-malleated-p2pkh-vector
+    
+    BIP-352: add test vectors for malleated p2pkh pubkey extraction
 ```

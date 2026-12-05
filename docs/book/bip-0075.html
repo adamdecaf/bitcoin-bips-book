@@ -931,7 +931,7 @@
       <ul>
       <li>Encrypt the serialized Payment Protocol message using
       AES-256-GCM setup as described in
-      <a href="#ecdh-point-generation-and-aes256-gcm-mode-setup" class="wikilink" title="ECDH Point Generation and AES-256 (GCM Mode) Setup">ECDH
+      <a href="#ecdh-point-generation-and-aes-256-gcm-mode-setup" class="wikilink" title="ECDH Point Generation and AES-256 (GCM Mode) Setup">ECDH
       Point Generation and AES-256 (GCM Mode) Setup</a></li>
       <li>Create
       <a href="#encryptedprotocolmessage" class="wikilink" title="EncryptedProtocolMessage">EncryptedProtocolMessage</a>
@@ -977,7 +977,7 @@
       repeated.</li>
       <li>Decrypt the serialized Payment Protocol message using
       AES-256-GCM setup as described in
-      <a href="#ecdh-point-generation-and-aes256-gcm-mode-setup" class="wikilink" title="ECDH Point Generation and AES-256 (GCM Mode) Setup">ECDH
+      <a href="#ecdh-point-generation-and-aes-256-gcm-mode-setup" class="wikilink" title="ECDH Point Generation and AES-256 (GCM Mode) Setup">ECDH
       Point Generation and AES-256 (GCM Mode) Setup</a></li>
       <li>Deserialize the serialized Payment Protocol message</li>
       </ul>
@@ -1086,10 +1086,10 @@
       BIP MUST be DER [ITU.X690.1994] encoded.</li>
       <li>All EC public keys (<strong>sender_public_key</strong>,
       <strong>receiver_public_key</strong>) in any message defined in
-      this BIP MUST be
-      <a href="SECP256k1" class="wikilink" title="http://www.secg.org/sec2-v2.pdf"><span>http://www.secg.org/sec2-v2.pdf</span></a>
-      ECDSA Public Key ECPoints encoded using
-      <a href="SEC_2.3.3_Encoding" class="wikilink" title="http://www.secg.org/sec1-v2.pdf"><span>http://www.secg.org/sec1-v2.pdf</span></a>.
+      this BIP MUST be <a
+      href="https://www.secg.org/sec2-v2.pdf">SECP256k1</a> ECDSA Public
+      Key ECPoints encoded using <a
+      href="https://www.secg.org/sec1-v2.pdf">SEC 2.3.3 Encoding</a>.
       Encoding MAY be compressed.</li>
       <li>All ECC signatures included in any message defined in this BIP
       MUST use the SHA-256 hashing algorithm and MUST be DER
