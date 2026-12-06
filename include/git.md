@@ -3,12 +3,11 @@
 This book was built from the following commit of [bitcoin/bips](https://github.com/bitcoin/bips). Closed and withdrawn proposals are omitted so the book stays readable. If something here disagrees with upstream, upstream wins.
 
 ```
-commit c597d68e983096f623817c9feb1692d46722eb89
-Merge: 7fe006f1 e8603368
-Author: Jon Atack <jon@atack.com>
-Date:   Fri Dec 4 13:10:18 2026 -0600
+commit 8a959f1c18583398b56f5e727c26ce2d2619020e
+Author: Aneesh Karve <akarve@users.noreply.github.com>
+Date:   Sat Dec 5 19:46:07 2026 -0700
 
-    Merge pull request #2323 from fametrano/bip352-malleated-p2pkh-vector
+    BIP-85: Nostr application should error for reserved index (#2287)
     
-    BIP-352: add test vectors for malleated p2pkh pubkey extraction
+    BIP-85: Nostr application should error for reserved index
 ```
