@@ -3,26 +3,12 @@
 This book was built from the following commit of [bitcoin/bips](https://github.com/bitcoin/bips). Closed and withdrawn proposals are omitted so the book stays readable. If something here disagrees with upstream, upstream wins.
 
 ```
-commit c383715916d7c25d3840c9689b9c03eb00cfbfe4
-Author: Ethan Heilman <ethan.r.heilman@gmail.com>
-Date:   Tue Dec 15 13:22:05 2026 -0500
+commit 01b72c1d9261c9c8fef2708387824180c217ee4f
+Merge: 42591988 a29e6249
+Author: Jon Atack <jon@atack.com>
+Date:   Wed Dec 16 18:07:45 2026 -0600
 
-    BIP 360: Minor change to P2MR witness detail size explanation (#2406)
+    Merge pull request #2387 from Rovart/bip360-ref-impl-fixes
     
-    * BIP 360: Readds smaller P2MR witness detail
-    
-    * Rewrite at  Jeremy's request
-    
-    * Update bip-0360.mediawiki
-    
-    Co-authored-by: Hunter Beast <hunter@cryptoquick.com>
-    
-    * Update bip-0360.mediawiki
-    
-    Co-authored-by: Jon Atack <jon@atack.com>
-    
-    ---------
-    
-    Co-authored-by: Hunter Beast <hunter@cryptoquick.com>
-    Co-authored-by: Jon Atack <jon@atack.com>
+    bip360: accept empty leaf scripts and bound sibling depth in p2mr.py
 ```
