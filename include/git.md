@@ -3,12 +3,12 @@
 This book was built from the following commit of [bitcoin/bips](https://github.com/bitcoin/bips). Closed and withdrawn proposals are omitted so the book stays readable. If something here disagrees with upstream, upstream wins.
 
 ```
-commit 01b72c1d9261c9c8fef2708387824180c217ee4f
-Merge: 42591988 a29e6249
+commit 0920e60638546bbb982dd5f2b7ad21a9f4617ea6
+Merge: 3b258a6f 3dc20a8e
 Author: Jon Atack <jon@atack.com>
-Date:   Wed Dec 16 18:07:45 2026 -0600
+Date:   Fri Dec 18 10:55:46 2026 -0600
 
-    Merge pull request #2387 from Rovart/bip360-ref-impl-fixes
+    Merge pull request #2390 from wijehyeon/codex/bip360-vector-checks-optimized
     
-    bip360: accept empty leaf scripts and bound sibling depth in p2mr.py
+    bip360: keep test vector checks active under python -O
 ```
