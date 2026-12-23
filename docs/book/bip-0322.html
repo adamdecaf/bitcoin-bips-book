@@ -504,12 +504,18 @@
       </ul></li>
       <li><code>to_sign</code> has exactly one output, as specified
       above</li>
+      <li>if <em>s</em> is a PSBT that has the
+      <code>PSBT_GLOBAL_GENERIC_SIGNED_MESSAGE</code> field set (see
+      <a href="#psbt-based-signing" class="wikilink" title="PSBT-based signing">PSBT-based
+      signing</a>), its value is byte-for-byte equal to <em>m</em>; a
+      PSBT without the field is not rejected for that reason, as the
+      field may be removed after signing</li>
       </ul></li>
       <li>Confirm that the two transactions together satisfy all
       consensus rules, except for <code>to_spend</code>’s missing input,
       and except that <em>nSequence</em> of <code>to_sign</code>’s first
       input and <em>nLockTime</em> of <code>to_sign</code> are not
-      checked.</li>
+      checked</li>
       </ol></li>
       <li>(Optional) If the validator does not have a full script
       interpreter, it should check that it understands all scripts being
@@ -751,6 +757,18 @@
       </ol>
       <h3 data-number="13.13.10" id="bip-0322-changelog">Changelog</h3>
       <ul>
+      <li><strong>2.2.0</strong> (2026-12-03):
+      <ul>
+      <li>Name the <code>PSBT_GLOBAL_GENERIC_SIGNED_MESSAGE</code> check
+      in the verification process: if the field is set, it must match
+      the message.</li>
+      </ul></li>
+      <li><strong>2.1.1</strong> (2026-12-03):
+      <ul>
+      <li>Update the test vectors: add the expected verification state
+      to all error vectors, add valid edge case vectors and move the
+      generated error vectors to their own, extended file.</li>
+      </ul></li>
       <li><strong>2.1.0</strong> (2026-10-23):
       <ul>
       <li>Add the taproot upgrade mechanisms (unknown leaf version,
@@ -782,12 +800,25 @@
       Universal license.</p>
       <h3 data-number="13.13.12" id="bip-0322-test-vectors">Test
       vectors</h3>
-      <p>Basic test vectors for message hashing, transaction hashes and
-      “simple” variant test cases can be found in
+      <p>Basic test vectors for message hashing, transaction hashes,
+      “simple” variant test cases, a few noteworthy valid signatures and
+      hand-picked signatures that must be rejected can be found in
       <a href="bip-0322/basic-test-vectors.json" class="wikilink" title="basic-test-vectors.json"><code>basic-test-vectors.json</code></a>.</p>
-      <p>Generated test vectors for more “simple” and “full” variant
-      test cases can be found in
+      <p>Generated test vectors for more “simple”, “full” and “proof of
+      funds” variant test cases can be found in
       <a href="bip-0322/generated-test-vectors.json" class="wikilink" title="generated-test-vectors.json"><code>generated-test-vectors.json</code></a>.</p>
+      <p>Generated test vectors for signatures that must be rejected,
+      covering the consensus rules, the required rules, the upgradeable
+      rules and the structure of <code>to_sign</code> for all three
+      variants, can be found in
+      <a href="bip-0322/generated-negative-test-vectors.json" class="wikilink" title="generated-negative-test-vectors.json"><code>generated-negative-test-vectors.json</code></a>.</p>
+      <p>Each entry in an <code>error</code> list has an
+      <code>expected_result</code> field that is either
+      <code>invalid</code> or <code>inconclusive</code>, the state the
+      verification process must output for it. The
+      <code>error_substr</code> field is part of the error message of
+      the implementation the vectors were generated with and is
+      informational only.</p>
       <p>They were generated using <a
       href="https://github.com/btcsuite/btcd/pull/2521">this
       code</a>.</p>
