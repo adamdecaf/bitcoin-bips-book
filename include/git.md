@@ -3,12 +3,10 @@
 This book was built from the following commit of [bitcoin/bips](https://github.com/bitcoin/bips). Closed and withdrawn proposals are omitted so the book stays readable. If something here disagrees with upstream, upstream wins.
 
 ```
-commit c050b5afcd11571f65e0d3b7cf6a6e5b735c6d79
-Merge: 34101197 cb9d431d
+commit 242abfcffd4c15bba17513ef707931063954bebb
+Merge: c050b5af 10ab0c63
 Author: Jon Atack <jon@atack.com>
-Date:   Tue Dec 29 16:17:39 2026 -0600
+Date:   Thu Dec 31 03:39:44 2026 -0600
 
-    Merge pull request #2400 from DanGould/dangould/bip77-errata
-    
-    BIP 77: fix OH key identifier length and fragment parameter order
+    Merge pull request #2440 from carrychair/fix-bip388-wpkh
 ```
